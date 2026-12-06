@@ -1,7 +1,31 @@
 {
   "source": "https://api.riverside.fm/hosting/Qs2CJYe0.rss",
-  "generatedAt": "2026-11-18T03:22:42.529Z",
+  "generatedAt": "2026-12-06T23:23:58.000Z",
   "episodes": [
+    {
+      "title": "Did We Complicate Christianity? | Heaven, Hell & the Modern Church ft. Sadiki (Part 1)",
+      "guid": "683dd341-7238-4cfc-b5d9-ec7618fa73a5",
+      "link": "",
+      "datePublished": "2026-12-06",
+      "duration": "PT41M37S",
+      "description": "What if our understanding of God has been shaped as much by religious institutions as by Scripture itself? In Part 1 of my conversation with Sadiki, we explore the nature of heaven and hell, the Garden of Eden, Revelation, Catholic theology, the Antichrist and what it means to reconnect with God through Jesus Christ. We also get into some uncomfortable conversations about corruption in the Black church, homosexual...",
+      "audioUrl": "https://api.riverside.com/hosting-analytics/media/97031c33058634bcaf4b56ca58f223d24ca9072cc9dfbdb55ba8a1955a97e9a7/eyJlcGlzb2RlSWQiOiI2ODNkZDM0MS03MjM4LTRjZmMtYjVkOS1lYzc2MThmYTczYTUiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmIxNWVkNDJiN2Q3NzQ3ZDFlMjk2YmM0L2tpbWlub3VzLXN0dWRpby0yMDI2LTEyLTZfXzIzLTE4LTI4Lm1wMyJ9.mp3",
+      "audioType": "audio/mpeg",
+      "transcriptUrl": "https://hosting-media.riverside.com/media/podcasts/fb1d9a31-c198-41bc-89f0-550551909e1d/episodes/683dd341-7238-4cfc-b5d9-ec7618fa73a5/transcripts/fa2859d4-8fec-4719-ac84-828ce2a7d5a4.txt",
+      "transcriptType": "text/plain"
+    },
+    {
+      "title": "What Happened To The Black Church, And Do We Even Agree On What It Was?",
+      "guid": "7db990a5-c21a-4cf6-97cc-c3635d27b39a",
+      "link": "",
+      "datePublished": "2026-11-18",
+      "duration": "PT29M59S",
+      "description": "The conversation explores the evolving role of the black church in contemporary society, particularly focusing on the generational shifts in attendance and belief among young black individuals. It delves into historical significance, current challenges, and the emotional connections people have with faith and community. Takeaways Generational shifts in church attendance Emotional connections to faith Chapters 00:0...",
+      "audioUrl": "https://api.riverside.com/hosting-analytics/media/90e7c24eab3fcc0b5fe86866644bfb95e55deb2d2368baac54d097576e0914f9/eyJlcGlzb2RlSWQiOiI3ZGI5OTBhNS1jMjFhLTRjZjYtOTdjYy1jMzYzNWQyN2IzOWEiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmFmZDExZjE3NWU0M2NlNzJhZDY1NjJkL2tpbWlub3VzLXN0dWRpby0yMDI2LTExLTE4X18yLTUwLTE1Lm1wMyJ9.mp3",
+      "audioType": "audio/mpeg",
+      "transcriptUrl": "https://hosting-media.riverside.com/media/podcasts/fb1d9a31-c198-41bc-89f0-550551909e1d/episodes/7db990a5-c21a-4cf6-97cc-c3635d27b39a/transcripts/60040444-2d77-432d-ae18-ac7f2d665763.txt",
+      "transcriptType": "text/plain"
+    },
     {
       "title": "So I'm Back",
       "guid": "7d93452c-f8bd-454e-a7eb-e30612afcd22",
@@ -200,7 +224,7 @@
       "link": "",
       "datePublished": "2026-04-13",
       "duration": "PT36M30S",
-      "description": "Kiminou Knox talks about men, emotional pressure, masculinity, the phrase \"I'm good,\" and why honest healing starts when survival stops pretending to be peace. KimYaps is hosted by Kiminou Knox, a Bay Area raised, New Orleans based author and poet of ten published books, speaker, and youth-centered builder. Start here: https://www.kiminouknox.com/start-here Podcast home: https://www.kiminouknox.com/podcast Books:...",
+      "description": "Kiminou Knox talks about men, emotional pressure, masculinity, the phrase \"I'm good,\" and why honest healing starts when survival stops pretending to be peace. KimYaps is hosted by Kiminou Knox, a Bay Area raised, New Orleans based author and poet of ten published books, speaker, and youth-centered builder. Start here: https://www.kiminouknox.com/start-here Podcast home: https://www.kiminouknox.com/podcast Books: ...",
       "audioUrl": "https://api.riverside.com/hosting-analytics/media/84b4b052df3be161351c91cd444868f137f30dfd91556c5d547480bed58c45a2/eyJlcGlzb2RlSWQiOiJkY2FkYjExOS02Yjk4LTRiNTAtYWFjMy1iNzk0NDQ4OTA5YWIiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjlkYzk4ZGMwZDViMDlkMGQwNDNhMzY0L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTQtMTNfXzktMTgtNTIubXAzIn0=.mp3",
       "audioType": "audio/mpeg",
       "transcriptUrl": "https://hosting-media.riverside.com/media/podcasts/fb1d9a31-c198-41bc-89f0-550551909e1d/episodes/dcadb119-6b98-4b50-aac3-b794448909ab/transcripts.txt",
@@ -272,7 +296,7 @@
       "link": "",
       "datePublished": "2026-02-28",
       "duration": "PT23M39S",
-      "description": "Kiminou Knox opens a relationship series on manipulation, emotional control, boundaries, trust, and the way unhealthy patterns can disguise themselves as care. KimYaps is hosted by Kiminou Knox, a Bay Area raised, New Orleans based author and poet of ten published books, speaker, and youth-centered builder. Start here: https://www.kiminouknox.com/start-here Podcast home: https://www.kiminouknox.com/podcast Books:...",
+      "description": "Kiminou Knox opens a relationship series on manipulation, emotional control, boundaries, trust, and the way unhealthy patterns can disguise themselves as care. KimYaps is hosted by Kiminou Knox, a Bay Area raised, New Orleans based author and poet of ten published books, speaker, and youth-centered builder. Start here: https://www.kiminouknox.com/start-here Podcast home: https://www.kiminouknox.com/podcast Books: ...",
       "audioUrl": "https://api.riverside.com/hosting-analytics/media/326e56191f0de59054df371e0b919aaf5b069ad984754440373bb80661c23fa2/eyJlcGlzb2RlSWQiOiI2NWMwNmExNy03MGFjLTQ1OTUtYjFlNi1kMGRhY2RiYjc4ZTciLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjlhMzUxMjIwZjM3YjYwYjYxMWI0YzE4L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTItMjhfXzIxLTMzLTM4Lm1wMyJ9.mp3",
       "audioType": "audio/mpeg",
       "transcriptUrl": "",
