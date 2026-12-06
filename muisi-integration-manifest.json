@@ -1,0 +1,47 @@
+{
+  "kimpossible": "51ace43755374eb263690999694827ebe442cb6a",
+  "muisi": "977df8158e293006e15b6fce1fdc154a0b55623f",
+  "assets": {
+    "/images/congo-danced-nairobi.jpg": {
+      "bytes": 386297,
+      "sha256": "6f990afa7070a775ae675aa0375c20e2178be2c2607b03d4cfc673d761f436a3"
+    },
+    "/images/headshot.jpg": {
+      "bytes": 761425,
+      "sha256": "2a12e80f0644782c6f6b6c2b32d1c4a6317ab2f54ccfd65e7315cc38993e00fc"
+    },
+    "/images/hero-dancer-gold.png": {
+      "bytes": 960013,
+      "sha256": "a4fab967b1e87c594fa45f4ea073d382b6eaf9e034748898bbc099a07a5d6256"
+    },
+    "/images/hero-final-sepia.png": {
+      "bytes": 2604524,
+      "sha256": "075037ec6ed16b7d9d66a9182db3ec1d068b967fee068963edaffd7b65320cd1"
+    },
+    "/images/hero-painting.png": {
+      "bytes": 3573431,
+      "sha256": "893320dc214fa03135f8bfa883d194083ed720666721e3953903ff40f70cb49e"
+    },
+    "/images/nkunga.jpg": {
+      "bytes": 4119110,
+      "sha256": "fb329bbfe8ef3d5252225c47612785d468a7276eeb33f428cc6bbab0eff90943"
+    },
+    "/images/work-inextricable-link.jpg": {
+      "bytes": 513536,
+      "sha256": "c81cc157de2c370af48a1ce1bdbdef120c44fe3841b2fec2b4edada1fde0a04f"
+    },
+    "/images/work-kimpa-vita-01.webp": {
+      "bytes": 129150,
+      "sha256": "4b4d56a3d67a85cd2dddc59d37d4259a4547699498d16503b10ed423460420eb"
+    },
+    "/logos/bottletree-culture.png": {
+      "bytes": 511472,
+      "sha256": "b54d72c8d338f4224c1ac38d390675590b22ddf2bdf5c148f11b227d5b5cd242"
+    },
+    "/logos/fua-dia-congo.png": {
+      "bytes": 717840,
+      "sha256": "e8b88621756f387a919c913a25377f2527f584b20b430f25ff7d1125b097a4b8"
+    }
+  },
+  "status": "LOCAL CHANGES ONLY; build and browser tests required"
+}

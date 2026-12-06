@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useIdleReady } from "@/hooks/useIdleReady";
 import { useShouldReduceEffects } from "@/hooks/useReducedMotion";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
+import SecretModeSwitch from "@/muisi/SecretModeSwitch";
 
 const LuxuryCursor = lazy(() => import("@/components/LuxuryFX/Cursor"));
 const LiteraryTrail = lazy(() => import("@/components/LuxuryFX/LiteraryTrail"));
@@ -179,11 +180,25 @@ function Router() {
   );
 }
 
+const MuisiMode = lazy(() => import("@/muisi/MuisiMode"));
+
 function App() {
+  const [muisiActive, setMuisiActive] = useState(false);
+  function toggleMuisi() {
+    setMuisiActive(value => !value);
+    // "instant", not "auto": the host sets html{scroll-behavior:smooth}, and a smooth scroll is cut off by the content swap.
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          {muisiActive ? (
+            <Suspense fallback={<PageFallback />}>
+              <MuisiMode onExit={() => setMuisiActive(false)} />
+            </Suspense>
+          ) : (<>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-amber-400 focus:text-black focus:text-sm focus:font-semibold focus:uppercase focus:tracking-widest"
@@ -195,6 +210,11 @@ function App() {
           <div className="grain"></div>
           <Toaster />
           <Router />
+          </>)}
+          {/* pb-24 lets the switch scroll clear of the fixed bottom-corner controls (Score, 3D, back-to-top) on phones. */}
+          <div className={`pb-24 ${muisiActive ? "bg-[#0D0D0D] text-[#FDFBF7]" : "bg-black text-white"}`}>
+            <SecretModeSwitch active={muisiActive} onToggle={toggleMuisi} />
+          </div>
         </WouterRouter>
       </TooltipProvider>
     </QueryClientProvider>

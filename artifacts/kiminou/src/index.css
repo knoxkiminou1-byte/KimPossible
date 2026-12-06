@@ -1,6 +1,7 @@
 /* Webfonts are loaded via the <link> in index.html — see the note there. */
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./muisi/muisi.css";
 @plugin "@tailwindcss/typography";
 
 :root {
