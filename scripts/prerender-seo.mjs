@@ -146,6 +146,7 @@ function renderBody(route) {
   const heading = route.sections?.[0]?.heading || route.title;
   const links = [
     ["/", "Home"],
+    ["/start-here", "Start here"],
     ["/books", "Books"],
     ["/author", "Author"],
     ["/sports", "Sports"],
@@ -236,3 +237,25 @@ for (const route of manifest.routes) {
 }
 
 console.log(`[prerender] Wrote ${written} static SEO HTML files for ${manifest.routes.length} routes.`);
+
+ // Guard against orphaned sitemap entries and indexing regressions.
+ const urls = [...fs.readFileSync(path.join(distRoot,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+ assert.equal(new Set(urls).size,urls.length,"Duplicate sitemap URLs");
+ const reachable = new Set();
+ const pending = ["/"];
+ while(pending.length){
+   const loc=pending.pop();
+   if(reachable.has(loc)||!routeMap.has(loc))continue;
+   reachable.add(loc);
+   const filename=loc==="/" ? "index.html" : loc.slice(1)+".html";
+   const html=fs.readFileSync(path.join(distRoot,filename),"utf8");
+   for(const m of html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)"/g)){
+     const target=m[1].replace(/\/+$/,"")||"/";
+     if(routeMap.has(target)&&!reachable.has(target))pending.push(target);
+   }
+ }
+ for(const url of urls){
+   assert(routeMap.has(url),"Sitemap points to non-prerendered route: "+url);
+   assert(reachable.has(url),"Orphaned sitemap route: "+url);
+ }
+ console.log("[seo-audit] "+urls.length+" unique sitemap routes reachable by HTML anchors from home");
