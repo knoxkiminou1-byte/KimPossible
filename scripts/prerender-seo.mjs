@@ -106,6 +106,7 @@ function renderHead(route) {
   const image = route.ogImage || route.image || manifest.site.image;
   const imageWidth = route.ogImage ? route.ogImageWidth : route.imageWidth;
   const imageHeight = route.ogImage ? route.ogImageHeight : route.imageHeight;
+  const imageType = /\.png(?:$|\?)/i.test(image) ? "image/png" : /\.jpe?g(?:$|\?)/i.test(image) ? "image/jpeg" : /\.webp(?:$|\?)/i.test(image) ? "image/webp" : /\.svg(?:$|\?)/i.test(image) ? "image/svg+xml" : undefined;
   const ogType = route.loc.startsWith("/blog/") ? "article" : route.loc.startsWith("/books/") && route.loc !== "/books/universe" ? "book" : "website";
   const article = (route.schemas || []).find(s => s["@type"] === "BlogPosting");
 
@@ -126,7 +127,9 @@ function renderHead(route) {
     <meta data-seo-static property="og:title" content="${escapeAttr(route.title)}">
     <meta data-seo-static property="og:description" content="${escapeAttr(route.description)}">
     <meta data-seo-static property="og:image" content="${escapeAttr(image)}">
-    ${route.imageType ? `<meta data-seo-static property="og:image:type" content="${escapeAttr(route.imageType)}">` : ""}
+    <meta data-seo-static property="og:image:secure_url" content="${escapeAttr(image)}">
+    ${article ? `<meta data-seo-static property="article:author" content="${manifest.site.url}/author">` : ""}
+    ${imageType ? `<meta data-seo-static property="og:image:type" content="${escapeAttr(imageType)}">` : ""}
     ${imageWidth ? `<meta data-seo-static property="og:image:width" content="${escapeAttr(imageWidth)}">` : ""}
     ${imageHeight ? `<meta data-seo-static property="og:image:height" content="${escapeAttr(imageHeight)}">` : ""}
     <meta data-seo-static property="og:image:alt" content="${escapeAttr(route.imageAlt || route.title)}">
@@ -294,3 +297,19 @@ console.log(`[prerender] Wrote ${written} static SEO HTML files for ${manifest.r
    titles.add(title[0][1]);descriptions.add(description[0][1]);
  }
  console.log("[seo-audit] "+urls.length+" routes checked for metadata and JSON-LD; "+sitemapImages.length+" image references verified on disk");
+
+ // Social-card URLs must resolve to actual published assets, with accurate MIME metadata.
+ let socialChecked=0;
+ for(const route of manifest.routes){
+   const html=fs.readFileSync(path.join(distRoot,route.loc==="/"?"index.html":route.loc.slice(1)+".html"),"utf8");
+   const image=html.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/i)?.[1];
+   assert(image,"Missing social image: "+route.loc);
+   const uri=new URL(image.replaceAll("&amp;","&"));
+   if(uri.origin===new URL(manifest.site.url).origin){
+     const file=path.join(distRoot,decodeURIComponent(uri.pathname.slice(1)));
+     assert(fs.existsSync(file)&&fs.statSync(file).size>0,"Missing social asset: "+uri.pathname);
+     socialChecked++;
+   }
+   assert.equal((html.match(/<meta\b[^>]*property="og:url"[^>]*>/gi)||[]).length,1,"Missing/duplicate og:url: "+route.loc);
+ }
+ console.log("[seo-audit] "+socialChecked+" first-party social image references verified across "+manifest.routes.length+" routes");
