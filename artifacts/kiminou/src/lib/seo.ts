@@ -48,7 +48,7 @@ export const SITE_SOCIAL_LINKS = [
 ] as const;
 
 export const SITE_SAME_AS = [
-  ...SITE_SOCIAL_LINKS.map(({ href }) => href),
+  ...SITE_SOCIAL_LINKS.map(({ href }) => href).filter(href => ![SITE_PODCAST_APPLE, SITE_PODCAST_SPOTIFY, SITE_PODCAST_AMAZON].includes(href)),
   "https://www.maxpreps.com/ca/concord/ygnacio-valley-wolves/athletes/kiminou-knox/?careerid=3flsq42m4bpcc",
   "https://www.ncsasports.org/mens-basketball-recruiting/california/concord/ygnacio-valley-high-school/kiminou-knox",
   "https://prephoops.com/player/kiminou-knox/",
@@ -88,7 +88,8 @@ export function personSchema() {
           width: SITE_PERSON_IMAGE_WIDTH,
           height: SITE_PERSON_IMAGE_HEIGHT,
         },
-        jobTitle: ["Author", "Athlete", "Speaker", "Podcast Host"],
+        jobTitle: ["Author", "Poet", "Podcast Host", "Director"],
+        affiliation: { "@type": "Organization", "@id": "https://www.aafcbuilders.org/#organization", name: "Artists and Athletes for Change", url: "https://www.aafcbuilders.org/" },
         description: AUTHOR_SHORT_BIO,
         birthPlace: {
           "@type": "Place",
@@ -96,7 +97,7 @@ export function personSchema() {
         },
         homeLocation: {
           "@type": "Place",
-          name: "Bay Area, California",
+          name: "New Orleans, Louisiana",
         },
         height: {
           "@type": "QuantitativeValue",
