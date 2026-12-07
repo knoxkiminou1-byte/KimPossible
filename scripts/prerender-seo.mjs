@@ -158,6 +158,7 @@ function renderBody(route) {
   const links = [
     ["/", "Home"],
     ["/start-here", "Start here"],
+    ["/reader-room/", "Reader’s Room"],
     ["/books", "Books"],
     ["/author", "Author"],
     ["/sports", "Sports"],
@@ -252,21 +253,22 @@ console.log(`[prerender] Wrote ${written} static SEO HTML files for ${manifest.r
  // Guard against orphaned sitemap entries and indexing regressions.
  const urls = [...fs.readFileSync(path.join(distRoot,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
  assert.equal(new Set(urls).size,urls.length,"Duplicate sitemap URLs");
+ const standalonePages = new Map([["/reader-room/", { file: "reader-room/index.html", url: manifest.site.url + "/reader-room/" }]]);
  const reachable = new Set();
  const pending = ["/"];
  while(pending.length){
    const loc=pending.pop();
-   if(reachable.has(loc)||!routeMap.has(loc))continue;
+   if(reachable.has(loc)||(!routeMap.has(loc)&&!standalonePages.has(loc)))continue;
    reachable.add(loc);
-   const filename=loc==="/" ? "index.html" : loc.slice(1)+".html";
+   const filename=standalonePages.get(loc)?.file || (loc==="/" ? "index.html" : loc.slice(1)+".html");
    const html=fs.readFileSync(path.join(distRoot,filename),"utf8");
    for(const m of html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)"/g)){
-     const target=m[1].replace(/\/+$/,"")||"/";
-     if(routeMap.has(target)&&!reachable.has(target))pending.push(target);
+     const target=standalonePages.has(m[1]) ? m[1] : m[1].replace(/\/+$/,"")||"/";
+     if((routeMap.has(target)||standalonePages.has(target))&&!reachable.has(target))pending.push(target);
    }
  }
  for(const url of urls){
-   assert(routeMap.has(url),"Sitemap points to non-prerendered route: "+url);
+   assert(routeMap.has(url)||standalonePages.has(url),"Sitemap points to unknown route: "+url);
    assert(reachable.has(url),"Orphaned sitemap route: "+url);
  }
  console.log("[seo-audit] "+urls.length+" unique sitemap routes reachable by HTML anchors from home");
@@ -282,14 +284,14 @@ console.log(`[prerender] Wrote ${written} static SEO HTML files for ${manifest.r
  assert(!/<image:(caption|geo_location|title|license)>/.test(imageXml),"Deprecated image sitemap tags");
  const titles=new Set(), descriptions=new Set();
  for(const loc of urls){
-   const html=fs.readFileSync(path.join(distRoot,loc==="/"?"index.html":loc.slice(1)+".html"),"utf8");
+   const html=fs.readFileSync(path.join(distRoot,standalonePages.get(loc)?.file || (loc==="/"?"index.html":loc.slice(1)+".html")),"utf8");
    const title=[...html.matchAll(/<title\b[^>]*>([^<]+)<\/title>/gi)];
    const description=[...html.matchAll(/<meta\b[^>]*name="description"[^>]*content="([^"]+)"/gi)];
    const canonical=[...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/gi)];
    assert.equal(title.length,1,"Duplicate or missing title: "+loc);
    assert.equal(description.length,1,"Duplicate or missing description: "+loc);
    assert.equal(canonical.length,1,"Duplicate or missing canonical: "+loc);
-   assert.equal(canonical[0][1],routeMap.get(loc).url,"Canonical differs from manifest: "+loc);
+   assert.equal(canonical[0][1],(routeMap.get(loc)||standalonePages.get(loc)).url,"Canonical differs from manifest: "+loc);
    assert(!/<meta\b[^>]*name="robots"[^>]*content="noindex/i.test(html),"Unexpected noindex: "+loc);
    for(const block of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi))JSON.parse(block[1]);
    if(titles.has(title[0][1]))console.warn("[seo-audit] Repeated title: "+loc);
