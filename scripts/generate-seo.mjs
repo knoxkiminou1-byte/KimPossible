@@ -1120,6 +1120,7 @@ ${routes
   </url>`,
   )
   .join("\n")}
+  <url><loc>${SITE_URL}/reader-room/</loc></url>
 </urlset>
 `;
 

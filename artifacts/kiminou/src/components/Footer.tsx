@@ -20,6 +20,7 @@ const links = [
   { href: "/work", label: "Website & Digital Projects" },
   { href: "/poetry", label: "Poetry" },
   { href: "/reading-list", label: "Reading List" },
+  { href: "/reader-room/", label: "Reader’s Room" },
   { href: "/now", label: "Now" },
   { href: "/contact", label: "Contact" },
 ];
@@ -70,11 +71,11 @@ export default function Footer() {
             <ul className="space-y-3">
               {links.map((l) => (
                 <li key={`${l.href}-${l.label}`}>
-                  <Link href={l.href}>
+                  {l.href === "/reader-room/" ? <a href={l.href} className="text-sm text-white/65 hover:text-amber-300">{l.label}</a> : <Link href={l.href}>
                     <span className="text-sm text-white/60 hover:text-amber-300 transition-colors duration-300 cursor-pointer">
                       {l.label}
                     </span>
-                  </Link>
+                  </Link>}
                 </li>
               ))}
             </ul>
