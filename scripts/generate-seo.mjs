@@ -398,34 +398,34 @@ const publishedPosts = blogData.posts
   .sort((a, b) => new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime());
 
 const routes = [
-  { loc: "/", changefreq: "weekly", priority: "1.0", lastmod: today },
-  { loc: "/about", changefreq: "monthly", priority: "0.9", lastmod: today },
-  { loc: "/works", changefreq: "monthly", priority: "0.9", lastmod: today },
-  { loc: "/work", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/podcast", changefreq: "weekly", priority: "0.85", lastmod: latestEpisodeDate },
-  { loc: "/author", changefreq: "monthly", priority: "0.9", lastmod: today },
-  { loc: "/legacy", changefreq: "monthly", priority: "0.7", lastmod: today },
-  { loc: "/books", changefreq: "weekly", priority: "0.95", lastmod: today },
-  { loc: "/books/universe", changefreq: "monthly", priority: "0.7", lastmod: today },
-  { loc: "/speaking", changefreq: "monthly", priority: "0.85", lastmod: today },
-  { loc: "/contact", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/now", changefreq: "weekly", priority: "0.6", lastmod: today },
-  { loc: "/press", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/media", changefreq: "monthly", priority: "0.65", lastmod: today },
-  { loc: "/sports", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/sports/recruiting", changefreq: "monthly", priority: "0.75", lastmod: today },
-  { loc: "/portfolio", changefreq: "monthly", priority: "0.75", lastmod: today },
-  { loc: "/blog", changefreq: "weekly", priority: "0.9", lastmod: today },
-  { loc: "/reading-list", changefreq: "monthly", priority: "0.75", lastmod: today },
-  { loc: "/start-here", changefreq: "monthly", priority: "0.9", lastmod: today },
-  { loc: "/poetry", changefreq: "monthly", priority: "0.85", lastmod: today },
-  { loc: "/poetry/faith", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/poetry/discipline", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/poetry/healing", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/poetry/love", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/quotes", changefreq: "monthly", priority: "0.85", lastmod: today },
-  { loc: "/quotes/faith-and-purpose", changefreq: "monthly", priority: "0.8", lastmod: today },
-  { loc: "/quotes/discipline-and-excellence", changefreq: "monthly", priority: "0.8", lastmod: today },
+  { loc: "/", changefreq: "weekly", priority: "1.0" },
+  { loc: "/about", changefreq: "monthly", priority: "0.9" },
+  { loc: "/works", changefreq: "monthly", priority: "0.9" },
+  { loc: "/work", changefreq: "monthly", priority: "0.8" },
+  { loc: "/podcast", changefreq: "weekly", priority: "0.85", lastmod: latestEpisodeDate === today ? undefined : latestEpisodeDate },
+  { loc: "/author", changefreq: "monthly", priority: "0.9" },
+  { loc: "/legacy", changefreq: "monthly", priority: "0.7" },
+  { loc: "/books", changefreq: "weekly", priority: "0.95" },
+  { loc: "/books/universe", changefreq: "monthly", priority: "0.7" },
+  { loc: "/speaking", changefreq: "monthly", priority: "0.85" },
+  { loc: "/contact", changefreq: "monthly", priority: "0.8" },
+  { loc: "/now", changefreq: "weekly", priority: "0.6" },
+  { loc: "/press", changefreq: "monthly", priority: "0.8" },
+  { loc: "/media", changefreq: "monthly", priority: "0.65" },
+  { loc: "/sports", changefreq: "monthly", priority: "0.8" },
+  { loc: "/sports/recruiting", changefreq: "monthly", priority: "0.75" },
+  { loc: "/portfolio", changefreq: "monthly", priority: "0.75" },
+  { loc: "/blog", changefreq: "weekly", priority: "0.9" },
+  { loc: "/reading-list", changefreq: "monthly", priority: "0.75" },
+  { loc: "/start-here", changefreq: "monthly", priority: "0.9" },
+  { loc: "/poetry", changefreq: "monthly", priority: "0.85" },
+  { loc: "/poetry/faith", changefreq: "monthly", priority: "0.8" },
+  { loc: "/poetry/discipline", changefreq: "monthly", priority: "0.8" },
+  { loc: "/poetry/healing", changefreq: "monthly", priority: "0.8" },
+  { loc: "/poetry/love", changefreq: "monthly", priority: "0.8" },
+  { loc: "/quotes", changefreq: "monthly", priority: "0.85" },
+  { loc: "/quotes/faith-and-purpose", changefreq: "monthly", priority: "0.8" },
+  { loc: "/quotes/discipline-and-excellence", changefreq: "monthly", priority: "0.8" },
 ];
 
 for (const book of books) {
@@ -433,7 +433,7 @@ for (const book of books) {
     loc: `/books/${book.id}`,
     changefreq: "monthly",
     priority: book.featured ? "0.85" : "0.8",
-    lastmod: book.datePublished || today,
+    lastmod: book.datePublished || undefined,
   });
 }
 
@@ -442,7 +442,7 @@ for (const post of publishedPosts) {
     loc: `/blog/${post.slug}`,
     changefreq: "monthly",
     priority: "0.82",
-    lastmod: (post.updatedAt || post.publishedAt || today).slice(0, 10),
+    lastmod: (post.updatedAt || post.publishedAt || "").slice(0, 10) || undefined,
   });
 }
 
@@ -1028,13 +1028,13 @@ const routeManifestRoutes = [...baseRouteMeta, ...bookRouteMeta, ...blogRouteMet
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#person` },
     inLanguage: "en-US",
-    dateModified: matchedSitemap?.lastmod || today,
+    ...(matchedSitemap?.lastmod ? { dateModified: matchedSitemap.lastmod } : {}),
   };
 
   return {
     ...route,
     url: absoluteUrl(route.loc),
-    lastmod: matchedSitemap?.lastmod || today,
+    lastmod: matchedSitemap?.lastmod,
     image: primaryImageUrl,
     ...(catalogImage
       ? {
@@ -1117,11 +1117,8 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
   .map(
-    ({ loc, changefreq, priority, lastmod }) => `  <url>
-    <loc>${xmlEscape(absoluteUrl(loc))}</loc>
-    <lastmod>${xmlEscape(lastmod)}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
+    ({ loc, lastmod }) => `  <url>
+    <loc>${xmlEscape(absoluteUrl(loc))}</loc>${lastmod ? `\n    <lastmod>${xmlEscape(lastmod)}</lastmod>` : ""}
   </url>`,
   )
   .join("\n")}
