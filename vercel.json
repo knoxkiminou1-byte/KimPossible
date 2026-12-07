@@ -201,7 +201,7 @@
       "has": [
         {
           "type": "host",
-          "value": "knoxfolio-elite(?:-[a-z0-9-]+)?\\.vercel\\.app"
+          "value": "knoxfolio-elite.vercel.app"
         }
       ],
       "headers": [
@@ -244,6 +244,36 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "knoxfolio-elite-kiminous-projects.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "knoxfolio-elite-git-main-kiminous-projects.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     }
