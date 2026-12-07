@@ -953,7 +953,7 @@ const bookRouteMeta = books.map((book) => ({
     ...(book.subtitle ? { alternateName: book.subtitle } : {}),
     url: absoluteUrl(`/books/${book.id}`),
     image: absoluteUrl(book.cover || "/kiminou-knox-social-share.png"),
-    author: { "@id": `${SITE_URL}/#person` },
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/author` },
     ...(book.contributors?.length
       ? { contributor: book.contributors.map(({ name }) => ({ "@type": "Person", name })) }
       : {}),
@@ -998,9 +998,9 @@ const blogRouteMeta = publishedPosts.map((post) => ({
     dateModified: post.updatedAt || post.publishedAt,
     inLanguage: "en-US",
     keywords: post.tags || [],
-    author: { "@id": `${SITE_URL}/#person` },
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/author` },
     publisher: { "@id": `${SITE_URL}/#person` },
-    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(`/blog/${post.slug}`) },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${absoluteUrl(`/blog/${post.slug}`)}#webpage` },
   },
 }));
 
@@ -1027,6 +1027,7 @@ const routeManifestRoutes = [...baseRouteMeta, ...bookRouteMeta, ...blogRouteMet
     },
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#person` },
+    ...(route.schema?.["@id"] ? { mainEntity: { "@id": route.schema["@id"] } } : {}),
     inLanguage: "en-US",
     ...(matchedSitemap?.lastmod ? { dateModified: matchedSitemap.lastmod } : {}),
   };
