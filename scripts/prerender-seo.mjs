@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import assert from "node:assert/strict";
 
 const repoRoot = process.cwd();
 const distRoot = path.join(repoRoot, "artifacts", "kiminou", "dist", "public");
@@ -16,6 +17,11 @@ if (!fs.existsSync(routeManifestPath)) {
 
 const template = fs.readFileSync(templatePath, "utf8");
 const manifest = JSON.parse(fs.readFileSync(routeManifestPath, "utf8"));
+const authorProfile = JSON.parse(fs.readFileSync(path.join(repoRoot, "artifacts/kiminou/src/content/author-profile.json"), "utf8"));
+const routeMap = new Map(manifest.routes.map(r => [r.loc, r]));
+assert.equal(routeMap.size, manifest.routes.length, "Duplicate SEO routes");
+const routeLink = r => `<li><a href="${escapeAttr(r.loc)}">${escapeHtml(r.sections?.[0]?.heading || r.title)}</a><p>${escapeHtml(r.description)}</p></li>`;
+const publicPublications = (authorProfile.publications || []).filter(p => p.url && /^https:\/\//.test(p.url) && !/forthcoming|accepted/i.test(p.type || ""));
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -153,6 +159,12 @@ function renderBody(route) {
     ["/media", "Photo gallery"],
   ];
 
+  const prefix = ["/books", "/blog", "/poetry", "/quotes"].includes(route.loc) ? route.loc + "/" : null;
+  const childRoutes = prefix ? manifest.routes.filter(r => r.loc.startsWith(prefix) && !r.loc.slice(prefix.length).includes("/")) : [];
+  const directory = childRoutes.length ? `<section aria-label="Browse ${escapeAttr(heading)}"><h2>Browse ${escapeHtml(heading)}</h2><ul>${childRoutes.map(routeLink).join("")}</ul></section>` : "";
+  const allRoutes = route.loc === "/start-here" ? `<section><h2>Explore the website</h2><ul>${manifest.routes.filter(r => r.loc !== route.loc).map(routeLink).join("")}</ul></section>` : "";
+  const publications = ["/author", "/press"].includes(route.loc) ? `<section><h2>Selected published work and press</h2><ul>${publicPublications.map(p => `<li><a href="${escapeAttr(p.url)}">${escapeHtml(p.title)}</a> — ${escapeHtml(p.venue)}</li>`).join("")}</ul></section>` : "";
+  const byline = route.loc.startsWith("/blog/") || (route.loc.startsWith("/books/") && route.loc !== "/books/universe") ? '<p>By <a href="/author">Kiminou Knox</a></p>' : "";
   const related = route.loc.startsWith("/books/") ? ["/books", "/author", "/reading-list", "/poetry"] : route.loc.startsWith("/blog/") || route.loc.startsWith("/poetry/") ? ["/blog", "/poetry", "/books", "/author"] : route.loc.startsWith("/sports") ? ["/sports", "/sports/recruiting", "/about"] : ["/author", "/works", "/podcast", "/press", "/work"];
   const relatedRoutes = related.filter(loc => loc !== route.loc).map(loc => manifest.routes.find(r => r.loc === loc)).filter(Boolean);
   const relatedHtml = relatedRoutes.map(r => `<li><a href="${escapeAttr(r.loc)}">${escapeHtml(r.title)}</a></li>`).join("");
@@ -168,6 +180,8 @@ function renderBody(route) {
               <h1>${escapeHtml(heading)}</h1>
               ${route.imagePath && route.imageAlt ? `<img src="${escapeAttr(route.imagePath)}" alt="${escapeAttr(route.imageAlt)}" width="${route.imageWidth}" height="${route.imageHeight}" loading="eager" decoding="async" style="display:block;width:min(100%,320px);height:auto;margin:0 0 24px">` : ""}
               <p>${escapeHtml(route.description)}</p>
+              ${byline}
+              ${route.sections?.[0]?.text && route.sections[0].text !== route.description ? `<p>${escapeHtml(route.sections[0].text)}</p>` : ""}
               ${(route.sections || [])
                 .slice(1)
                 .map(
@@ -178,6 +192,9 @@ function renderBody(route) {
                 )
                 .join("\n              ")}
               ${organizationLink}
+              ${directory}
+              ${allRoutes}
+              ${publications}
               <section aria-label="Related pages"><h2>Explore related work</h2><ul>${relatedHtml}</ul></section>
             </article>
           </main>
@@ -203,6 +220,9 @@ for (const route of manifest.routes) {
   const outputPath = pathname ? path.join(distRoot, pathname, "index.html") : templatePath;
   const cleanUrlOutputPath = pathname ? path.join(distRoot, `${pathname}.html`) : "";
   const html = renderHtml(route);
+  assert.equal((html.match(/<link\b[^>]*rel="canonical"/gi) || []).length, 1, `Expected one canonical: ${route.loc}`);
+  assert(html.includes(`href="${escapeAttr(route.url)}"`), `Canonical mismatch: ${route.loc}`);
+  assert(route.title && route.description, `Missing metadata: ${route.loc}`);
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, html, "utf8");
