@@ -5,6 +5,11 @@ import SignatureAnimation from "@/components/SignatureAnimation";
 import { SITE_SOCIAL_LINKS } from "@/lib/seo";
 
 const links = [
+  { href: "/start-here", label: "Start Here" },
+  { href: "/works", label: "Complete Bibliography" },
+  { href: "/quotes", label: "Quotes" },
+  { href: "/media", label: "Photo Gallery" },
+  { href: "/sports/recruiting", label: "Basketball Recruiting" },
   { href: "/books", label: "Books" },
   { href: "/sports", label: "Athletics" },
   { href: "/speaking", label: "Speaking" },
