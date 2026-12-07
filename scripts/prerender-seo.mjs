@@ -49,6 +49,7 @@ function stripManagedHead(head) {
     /<meta\s+name=["']robots["']/i,
     /<meta\s+name=["']theme-color["']/i,
     /<meta\s+(?:property|name)=["']og:/i,
+    /<meta\s+property=["']article:/i,
     /<meta\s+(?:property|name)=["']twitter:/i,
     /<link\s+rel=["']canonical["']/i,
     /<link\s+rel=["']alternate["']/i,
@@ -266,3 +267,30 @@ console.log(`[prerender] Wrote ${written} static SEO HTML files for ${manifest.r
    assert(reachable.has(url),"Orphaned sitemap route: "+url);
  }
  console.log("[seo-audit] "+urls.length+" unique sitemap routes reachable by HTML anchors from home");
+
+ // Validate the actual generated assets, not only the source manifest.
+ const imageXml = fs.readFileSync(path.join(distRoot,"image-sitemap.xml"),"utf8");
+ const sitemapImages = [...imageXml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>new URL(m[1].replaceAll("&amp;","&")));
+ assert(sitemapImages.length>0,"Empty image sitemap");
+ for(const image of sitemapImages){
+   assert.equal(image.origin,new URL(manifest.site.url).origin,"Unexpected image origin");
+   assert(fs.existsSync(path.join(distRoot,decodeURIComponent(image.pathname.slice(1)))),"Missing indexed image: "+image.pathname);
+ }
+ assert(!/<image:(caption|geo_location|title|license)>/.test(imageXml),"Deprecated image sitemap tags");
+ const titles=new Set(), descriptions=new Set();
+ for(const loc of urls){
+   const html=fs.readFileSync(path.join(distRoot,loc==="/"?"index.html":loc.slice(1)+".html"),"utf8");
+   const title=[...html.matchAll(/<title\b[^>]*>([^<]+)<\/title>/gi)];
+   const description=[...html.matchAll(/<meta\b[^>]*name="description"[^>]*content="([^"]+)"/gi)];
+   const canonical=[...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/gi)];
+   assert.equal(title.length,1,"Duplicate or missing title: "+loc);
+   assert.equal(description.length,1,"Duplicate or missing description: "+loc);
+   assert.equal(canonical.length,1,"Duplicate or missing canonical: "+loc);
+   assert.equal(canonical[0][1],routeMap.get(loc).url,"Canonical differs from manifest: "+loc);
+   assert(!/<meta\b[^>]*name="robots"[^>]*content="noindex/i.test(html),"Unexpected noindex: "+loc);
+   for(const block of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi))JSON.parse(block[1]);
+   if(titles.has(title[0][1]))console.warn("[seo-audit] Repeated title: "+loc);
+   if(descriptions.has(description[0][1]))console.warn("[seo-audit] Repeated description: "+loc);
+   titles.add(title[0][1]);descriptions.add(description[0][1]);
+ }
+ console.log("[seo-audit] "+urls.length+" routes checked for metadata and JSON-LD; "+sitemapImages.length+" image references verified on disk");
