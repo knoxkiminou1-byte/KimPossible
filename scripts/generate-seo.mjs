@@ -76,9 +76,6 @@ const PODCAST_FEED_URL = "https://api.riverside.fm/hosting/Qs2CJYe0.rss";
 const PODCAST_DESCRIPTION =
   "KimYaps is where Kiminou Knox talks through faith, Black boyhood, masculinity, relationships, culture, grief, discipline, purpose, love, and the parts of life people usually struggle to say plainly.";
 const PODCAST_LISTEN_LINKS = [
-  "https://podcasts.apple.com/us/podcast/kimyaps/id1850364308",
-  "https://open.spotify.com/show/4TB8QKI52yaGIFDOCCkrYg",
-  "https://music.amazon.com/podcasts/3db7d37c-3071-4eba-9fea-cadc50f5c543/kimyaps",
   "https://www.youtube.com/@KiminouKnoxOfficial",
 ];
 
@@ -1135,20 +1132,7 @@ ${imageEntries
     <loc>${xmlEscape(absoluteUrl(entry.loc))}</loc>
 ${entry.images
   .map(
-    (image) => {
-      const geoLocation = image.geoLocation
-        ? `      <image:geo_location>${xmlEscape(image.geoLocation)}</image:geo_location>\n`
-        : "";
-      const license = image.license
-        ? `      <image:license>${xmlEscape(absoluteUrl(image.license))}</image:license>\n`
-        : "";
-      return `    <image:image>
-      <image:loc>${xmlEscape(absoluteUrl(image.loc))}</image:loc>
-      <image:title>${xmlEscape(image.title)}</image:title>
-      <image:caption>${xmlEscape(image.caption)}</image:caption>
-${geoLocation}${license}
-    </image:image>`;
-    },
+    (image) => `    <image:image>\n      <image:loc>${xmlEscape(absoluteUrl(image.loc))}</image:loc>\n    </image:image>`, 
   )
   .join("\n")}
   </url>`,
@@ -1160,14 +1144,9 @@ ${geoLocation}${license}
 const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /splash
+Disallow: /api/
 
-User-agent: Googlebot
-Allow: /
-Disallow: /admin/
-
-User-agent: Googlebot-Image
-Allow: /
+# The splash page has an HTTP noindex rule; crawlers can read it.
 
 Sitemap: ${SITE_URL}/sitemap.xml
 Sitemap: ${SITE_URL}/image-sitemap.xml
