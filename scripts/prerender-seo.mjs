@@ -70,7 +70,7 @@ function pageSchemas(route) {
       `${manifest.site.url}/photos/kiminou-knox/kiminou-knox-official-author-headshot-2026.jpg`,
     jobTitle: ["Author", "Poet", "Podcast host"],
     homeLocation: { "@type": "Place", name: "New Orleans, Louisiana" },
-    affiliation: { "@type": "Organization", name: "Artists and Athletes for Change", url: "https://www.aafcbuilders.org/" },
+    affiliation: { "@type": "Organization", "@id": "https://www.aafcbuilders.org/#organization", name: "Artists and Athletes for Change", url: "https://www.aafcbuilders.org/" },
     description: manifest.site.description,
     sameAs: manifest.site.sameAs,
   };
@@ -86,11 +86,15 @@ function pageSchemas(route) {
     publisher: { "@id": `${manifest.site.url}/#person` },
   };
 
-  return [personSchema, websiteSchema, ...(route.schemas || [])];
+  const schemas = (route.schemas || []).map(schema => schema["@type"] === "ProfilePage" ? { ...schema, mainEntity: { "@id": `${manifest.site.url}/#person` } } : schema);
+  const segments = route.loc.split("/").filter(Boolean);
+  const parent = segments.length > 1 ? manifest.routes.find(r => r.loc === "/" + segments.slice(0, -1).join("/")) : undefined;
+  const crumbs = route.loc === "/" ? [] : [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: manifest.site.url + "/" }, ...(parent ? [{ "@type": "ListItem", position: 2, name: parent.sections?.[0]?.heading || parent.title, item: parent.url }] : []), { "@type": "ListItem", position: parent ? 3 : 2, name: route.sections?.[0]?.heading || route.title, item: route.url }] }];
+  return [personSchema, websiteSchema, ...schemas, ...crumbs];
 }
 
 function renderHead(route) {
-  const keywords = Array.isArray(route.keywords) ? route.keywords.join(", ") : "";
+
   const canonical = route.url;
   const image = route.ogImage || route.image || manifest.site.image;
   const imageWidth = route.ogImage ? route.ogImageWidth : route.imageWidth;
@@ -100,7 +104,6 @@ function renderHead(route) {
     <meta data-seo-static name="description" content="${escapeAttr(route.description)}">
     <meta data-seo-static name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
     <meta data-seo-static name="theme-color" content="#090705">
-    ${keywords ? `<meta data-seo-static name="keywords" content="${escapeAttr(keywords)}">` : ""}
     <link data-seo-static rel="canonical" href="${escapeAttr(canonical)}">
     <link data-seo-static rel="alternate" type="application/rss+xml" title="Kiminou Knox Journal RSS" href="${manifest.site.url}/rss.xml">
     <link data-seo-static rel="alternate" type="application/atom+xml" title="Kiminou Knox Journal Atom" href="${manifest.site.url}/feed.xml">
@@ -143,8 +146,17 @@ function renderBody(route) {
     ["/speaking", "Speaking"],
     ["/blog", "Blog"],
     ["/contact", "Contact"],
+    ["/podcast", "KimYaps podcast"],
+    ["/poetry", "Poetry"],
+    ["/work", "Website and digital projects"],
+    ["/press", "Press and publications"],
+    ["/media", "Photo gallery"],
   ];
 
+  const related = route.loc.startsWith("/books/") ? ["/books", "/author", "/reading-list", "/poetry"] : route.loc.startsWith("/blog/") || route.loc.startsWith("/poetry/") ? ["/blog", "/poetry", "/books", "/author"] : route.loc.startsWith("/sports") ? ["/sports", "/sports/recruiting", "/about"] : ["/author", "/works", "/podcast", "/press", "/work"];
+  const relatedRoutes = related.filter(loc => loc !== route.loc).map(loc => manifest.routes.find(r => r.loc === loc)).filter(Boolean);
+  const relatedHtml = relatedRoutes.map(r => `<li><a href="${escapeAttr(r.loc)}">${escapeHtml(r.title)}</a></li>`).join("");
+  const organizationLink = ["/", "/about", "/author", "/work", "/portfolio", "/press"].includes(route.loc) ? '<p>Explore <a href="https://www.aafcbuilders.org/">Artists and Athletes for Change</a> and the <a href="https://www.aafcbuilders.org/portfolio">AAFC website design portfolio</a>.</p>' : "";
   return `
       <div class="seo-prerender" data-seo-prerender>
         <div class="seo-prerender__wrap">
@@ -165,6 +177,8 @@ function renderBody(route) {
               </section>`,
                 )
                 .join("\n              ")}
+              ${organizationLink}
+              <section aria-label="Related pages"><h2>Explore related work</h2><ul>${relatedHtml}</ul></section>
             </article>
           </main>
         </div>
