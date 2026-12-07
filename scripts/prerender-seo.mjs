@@ -105,6 +105,8 @@ function renderHead(route) {
   const image = route.ogImage || route.image || manifest.site.image;
   const imageWidth = route.ogImage ? route.ogImageWidth : route.imageWidth;
   const imageHeight = route.ogImage ? route.ogImageHeight : route.imageHeight;
+  const ogType = route.loc.startsWith("/blog/") ? "article" : route.loc.startsWith("/books/") && route.loc !== "/books/universe" ? "book" : "website";
+  const article = (route.schemas || []).find(s => s["@type"] === "BlogPosting");
 
   return `    <title data-seo-static>${escapeHtml(route.title)}</title>
     <meta data-seo-static name="description" content="${escapeAttr(route.description)}">
@@ -114,7 +116,11 @@ function renderHead(route) {
     <link data-seo-static rel="alternate" type="application/rss+xml" title="Kiminou Knox Journal RSS" href="${manifest.site.url}/rss.xml">
     <link data-seo-static rel="alternate" type="application/atom+xml" title="Kiminou Knox Journal Atom" href="${manifest.site.url}/feed.xml">
     <link data-seo-static rel="manifest" href="/manifest.webmanifest">
-    <meta data-seo-static property="og:type" content="${route.loc?.startsWith("/blog/") ? "article" : route.loc?.startsWith("/books/") ? "book" : "website"}">
+    <meta data-seo-static property="og:site_name" content="${escapeAttr(manifest.site.name)}">
+    <meta data-seo-static property="og:locale" content="en_US">
+    <meta data-seo-static property="og:type" content="${ogType}">
+    ${article?.datePublished ? `<meta data-seo-static property="article:published_time" content="${escapeAttr(article.datePublished)}">` : ""}
+    ${article?.dateModified ? `<meta data-seo-static property="article:modified_time" content="${escapeAttr(article.dateModified)}">` : ""}
     <meta data-seo-static property="og:url" content="${escapeAttr(canonical)}">
     <meta data-seo-static property="og:title" content="${escapeAttr(route.title)}">
     <meta data-seo-static property="og:description" content="${escapeAttr(route.description)}">
@@ -123,6 +129,7 @@ function renderHead(route) {
     ${imageWidth ? `<meta data-seo-static property="og:image:width" content="${escapeAttr(imageWidth)}">` : ""}
     ${imageHeight ? `<meta data-seo-static property="og:image:height" content="${escapeAttr(imageHeight)}">` : ""}
     <meta data-seo-static property="og:image:alt" content="${escapeAttr(route.imageAlt || route.title)}">
+    <meta data-seo-static name="twitter:site" content="@KnoxKiminou">
     <meta data-seo-static name="twitter:card" content="summary_large_image">
     <meta data-seo-static name="twitter:url" content="${escapeAttr(canonical)}">
     <meta data-seo-static name="twitter:title" content="${escapeAttr(route.title)}">
