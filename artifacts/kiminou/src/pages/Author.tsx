@@ -4,13 +4,14 @@ import { motion, useInView, useScroll, useTransform, AnimatePresence } from "fra
 import { Link } from "wouter";
 import { Trophy, Mic, Users, ExternalLink, ChevronDown, Play } from "lucide-react";
 import Header from "@/components/Header";
+import OfficialBiography from "@/components/OfficialBiography";
 import Footer from "@/components/Footer";
 import TypewriterConfessional from "@/components/LuxuryFX/TypewriterConfessional";
 import GlitchHeading from "@/components/LuxuryFX/GlitchHeading";
 import GoldUnmask from "@/components/LuxuryFX/GoldUnmask";
 import { KIMINOU_IMAGES } from "@/lib/kiminouMedia";
 import { breadcrumbSchema, SITE_SOCIAL_LINKS, SITE_URL } from "@/lib/seo";
-import { CANONICAL_BOOKS, CATALOG_EDITION_NOTE } from "@/content/authorProfile";
+import { AUTHOR_SHORT_BIO, CANONICAL_BOOKS, CATALOG_EDITION_NOTE } from "@/content/authorProfile";
 
 const CHAPTERS = [
   { id: "portrait", label: "Profile" },
@@ -142,7 +143,7 @@ function TreeNode({ role, name, delay = 0, center = false, featured = false }: {
       initial={{ opacity: 0, y: 16 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`${center ? "w-48 md:w-56" : "w-40 md:w-48"} ${featured ? "border-amber-400/60 bg-amber-400/5" : "border-white/12 bg-black"} border px-4 py-3 text-center relative`}
+      className={`${center ? "w-full max-w-56" : "w-full max-w-48 min-w-0 justify-self-center"} ${featured ? "border-amber-400/60 bg-amber-400/5" : "border-white/12 bg-black"} border px-4 py-3 text-center relative`}
     >
       {featured && (
         <div className="absolute -inset-px border border-amber-400/30 pointer-events-none" />
@@ -182,7 +183,7 @@ export default function Author() {
     <>
       <Helmet>
         <title>Kiminou Knox | Author Profile</title>
-        <meta name="description" content="Kiminou Knox is a poet, novelist, athlete, and builder born in Hayward, raised in East Palo Alto whose work follows Black boys wrestling with God, grief, desire, and the courage to stay soft in a hard city." />
+        <meta name="description" content={AUTHOR_SHORT_BIO} />
         <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
         <link rel="canonical" href="https://www.kiminouknox.com/author" />
         <meta property="og:type" content="profile" />
@@ -303,7 +304,7 @@ export default function Author() {
               className="font-serif text-xl md:text-2xl text-white/70 font-light max-w-2xl leading-relaxed"
               initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 1.7 }}>
-              Poet, novelist, athlete, and builder born in Hayward, raised in East Palo Alto. Creator of The Black Boy Lie universe.
+              Bay Area raised poet, author, athlete, and host of KimYaps. Author of ten published books and creator of the Black Boy Lie universe.
             </motion.p>
 
             <motion.div className="flex flex-wrap gap-3 mt-8"
@@ -350,10 +351,8 @@ export default function Author() {
                 </div>
                 <div className="flex flex-col justify-center p-4 md:p-8">
                   <p className="text-[10px] uppercase tracking-[0.4em] text-amber-400/72 mb-5">Press Image</p>
-                  <h2 className="font-serif text-3xl md:text-4xl font-light text-white mb-5">The face behind the work.</h2>
-                  <p className="text-white/63 leading-relaxed text-lg">
-                    The public voice, the court discipline, and the written work all belong to one body of proof: a Bay Area raised author building a life in full view.
-                  </p>
+                  <h2 className="font-serif text-3xl md:text-4xl font-light text-white mb-5">Official Biography</h2>
+                  <div className="text-white/75 text-base"><OfficialBiography /></div>
                 </div>
               </div>
             </Reveal>
@@ -363,42 +362,46 @@ export default function Author() {
           <section id="lineage" className="py-20 scroll-mt-16">
             <SectionHeading eyebrow="Roots & Inheritance" title="Early Life and Lineage" />
 
-            {/* Family Tree */}
             <Reveal>
-              <div className="flex flex-col items-center gap-0 select-none">
-
-                {/* Great-Grandparents row */}
-                <div className="flex items-end gap-0 w-full justify-center">
-                  <TreeNode role="Great-Grandmother" name="Sarah Lee Williams" delay={0} />
-                  {/* horizontal bridge */}
-                  <div className="flex flex-col items-center" style={{ marginBottom: "1.25rem" }}>
-                    <div className="h-px w-12 md:w-20 bg-amber-400/50" />
-                  </div>
-                  <TreeNode role="Great-Grandfather" name="Elisha Bonepart McNair" delay={0.1} />
+              <p className="max-w-3xl text-white/75 leading-relaxed mb-10">
+                The Knox–McNair family includes generations of clergy, educators, artists and community leaders. The chart traces Kiminou's maternal ancestry through the documented McNair line and his family-confirmed Knox line.
+              </p>
+              <div data-testid="maternal-family-tree" className="mx-auto max-w-xl flex flex-col items-center gap-0">
+                <p className="mb-4 text-xs uppercase tracking-[0.22em] text-amber-300">Great-grandparents · McNair branch</p>
+                <div className="grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)] items-center w-full max-w-md">
+                  <TreeNode role="Great-grandfather" name="Rev. Elisha Bonaparte McNair" />
+                  <div className="h-px bg-amber-400/50" aria-hidden="true" />
+                  <TreeNode role="Great-grandmother" name="Sarah Lee Williams McNair" delay={0.1} />
                 </div>
-
-                {/* Line down from bridge center */}
-                <div className="w-px h-10 bg-amber-400/40" />
-                <div className="w-2 h-2 rounded-full bg-amber-400/60" />
-                <div className="w-px h-8 bg-amber-400/40" />
-
-                {/* Grandmother */}
-                <TreeNode role="Grandmother" name="Faye McNair Knox" delay={0.2} center />
-
-                <div className="w-px h-8 bg-amber-400/40" />
-                <div className="w-2 h-2 rounded-full bg-amber-400/60" />
-                <div className="w-px h-8 bg-amber-400/40" />
-
-                {/* Mother */}
-                <TreeNode role="Mother" name="Rashida Knox" delay={0.3} center />
-
-                <div className="w-px h-8 bg-amber-400/40" />
-                <div className="w-2 h-2 rounded-full bg-amber-400/70" />
-                <div className="w-px h-8 bg-amber-400/40" />
-
-                {/* Kiminou — featured */}
-                <TreeNode role="The Voice" name="Kiminou Knox" delay={0.4} center featured />
+                <div className="relative h-12 w-full max-w-md" aria-hidden="true">
+                  <div className="absolute left-1/2 top-0 h-5 w-px bg-amber-400/50" />
+                  <div className="absolute left-[calc(25%-6px)] right-1/2 top-5 h-px bg-amber-400/50" />
+                  <div className="absolute left-[calc(25%-6px)] top-5 bottom-0 w-px bg-amber-400/50" />
+                </div>
+                <div className="w-full max-w-md grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)] items-center relative">
+                  <TreeNode role="Maternal grandmother" name="Dr. Faye McNair-Knox" delay={0.2} />
+                  <div className="h-px bg-amber-400/50" aria-hidden="true" />
+                  <TreeNode role="Maternal grandfather" name="Ronald Knox" delay={0.25} />
+                </div>
+                <div className="w-px h-10 bg-amber-400/50" aria-hidden="true" />
+                <TreeNode role="Mother" name="RaShida Knox" delay={0.3} center />
+                <div className="w-px h-10 bg-amber-400/50" aria-hidden="true" />
+                <TreeNode role="Son" name="Kiminou Knox" delay={0.4} center featured />
               </div>
+              <p className="mt-6 text-sm text-white/65 text-center">Elisha and Sarah Lee were Faye's parents. Faye and Ronald are RaShida's parents; RaShida is Kiminou's mother.</p>
+              <div className="mt-12 grid gap-5 md:grid-cols-2">
+                <div className="border border-white/12 p-6">
+                  <h3 className="font-serif text-xl text-amber-100 mb-3">McNair branch</h3>
+                  <p className="text-sm text-white/75 leading-relaxed">Rev. Elisha Bonaparte McNair served as an American military chaplain in postwar Germany. Dr. Faye McNair-Knox became a scholar and executive director of One East Palo Alto.</p>
+                  <p className="mt-4 text-sm text-white/65">Faye's siblings named in family memorials: Joseph DeWitt McNair, Teirrah McNair, CorAnn Withers and Joyce Kolheim McNair.</p>
+                </div>
+                <div className="border border-white/12 p-6">
+                  <h3 className="font-serif text-xl text-amber-100 mb-3">Knox &amp; connected branches</h3>
+                  <p className="text-sm text-white/75 leading-relaxed">Ronald Knox's sister was Estella Mavis Knox. Faye's daughters include RaShida Knox, Halili Knox and Muisi-Kongo Malonga. Kiminou and Matsoua Malonga are named among her grandsons.</p>
+                  <p className="mt-4 text-sm text-white/65">Earlier Knox ancestry and other extended relationships are still being researched.</p>
+                </div>
+              </div>
+              <p className="mt-6 text-xs leading-relaxed text-white/55">Sources: family-confirmed genealogy, Dr. Faye McNair-Knox's published memorial, Estella Mavis Knox's obituary and the 2023 Dancers' Group family interview. Paternal ancestry is outside the scope of this chart.</p>
             </Reveal>
           </section>
 

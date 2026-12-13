@@ -496,13 +496,13 @@ const baseRouteMeta = [
     loc: "/author",
     title: "Kiminou Knox | Author Profile",
     description:
-      "Author profile for Kiminou Knox, a young Bay Area writer with published books across poetry, faith, identity, love, and voice.",
+      authorProfile.shortBio,
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["Kiminou Knox author", "author profile", "young author", "Bay Area writer"],
     sections: [
       {
         heading: "Author Profile",
-        text: "Kiminou Knox writes across poetry, faith, Black boyhood, discipline, emotional honesty, and the cost of finding a voice.",
+        text: authorProfile.shortBio,
       },
     ],
     schemaType: "ProfilePage",

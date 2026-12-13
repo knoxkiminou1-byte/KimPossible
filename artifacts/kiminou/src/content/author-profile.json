@@ -2,7 +2,7 @@
   "publishedBookCount": 10,
   "authorCountLabel": "Author of ten books",
   "searchDescription": "Official website of Kiminou Knox, Bay Area raised, New Orleans based author and poet of ten published books, host of KimYaps, Director at AAFC, and creator of the Black Boy Lie universe.",
-  "shortBio": "Kiminou Knox is a Bay Area raised, New Orleans based author and poet with ten published books. He writes across poetry, faith, identity, love, family, imagination, and youth storytelling, hosts the KimYaps podcast, created the Black Boy Lie universe, and serves as a director at Artists and Athletes for Change.",
+  "shortBio": "Kiminou Knox is a poet and author from the Bay Area. His collections include Why Did You Ghost Me and My Father: Love Letters to God. His poems have appeared in Emerald City Ghosts and Spare Parts Literary. He is the author of ten distinct published books, hosts the KimYaps podcast, created the Black Boy Lie universe, and serves as a director at Artists and Athletes for Change.",
   "catalogEditionNote": "The official bibliography contains ten distinct published books: eight poetry collections and two children's books. My Father. is an independent original book, the tenth book, not a remastered edition of any earlier book. Remastered formats of other titles are cataloged as editions of their originals, not counted as additional titles, and Black Boy Poems is the paperback title of Poems From A Black Boy.",
   "publications": [
     {
@@ -138,6 +138,24 @@
       "title": "Kiminou's World of Imagination: The Basics",
       "description": "A colorful cartoon journey through imagination, play, and creative possibility.",
       "cover": "/covers/kiminou-knox-world-of-imagination.png"
+    }
+  ],
+  "recentAcceptances": [
+    {
+      "venue": "LogoSophia Magazine",
+      "acceptedOn": "November 30, 2026",
+      "titles": [
+        "My Father.",
+        "Why Can't I Hear You When I Need You Most?",
+        "The First Prayer Back"
+      ]
+    },
+    {
+      "venue": "Spirit Fire Review",
+      "acceptedOn": "December 1, 2026",
+      "titles": [
+        "Father in the Airport"
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { lazy, Suspense } from "react";
 const PageHero3D = lazy(() => import("@/components/LuxuryFX/PageHero3D"));
 import Header from "@/components/Header";
+import OfficialBiography from "@/components/OfficialBiography";
 import Footer from "@/components/Footer";
 import ConstellationTimeline from "@/components/ConstellationTimeline";
 import SplitNarrative from "@/components/SplitNarrative";
@@ -126,21 +127,8 @@ export default function About() {
 
           <div className="prose prose-lg max-w-none">
             <div className="space-y-6 text-foreground leading-relaxed text-lg">
-              <p data-testid="about-intro">
-                I am a writer and athlete from the Bay Area, California, telling stories that carry faith, grit, and love. I attended Ygnacio Valley High School, Cristo Rey De La Salle, and Bishop O'Dowd — three schools, three different chapters, all part of the same story. Through books, poems, and youth work, I try to say the things that usually go unsaid.
-              </p>
-
-              <p data-testid="about-stats">
-                I am the author of ten books and a 2025 Miles Hall Foundation Youth Summit Top Essay Finalist. I scored 1380 on the SAT while maintaining excellence in both athletics and creative writing.
-              </p>
-
-              <p data-testid="about-family">
-                My family serves as my compass. I am the son of Rashida Knox, a Bay Area marketer and singer whose standard for what good work looks like I carry into everything I do. My grandmother, Dr. Faye McNair Knox, ran One East Palo Alto as its executive director. She showed me what service actually looks like.
-              </p>
-
-              <p data-testid="about-work">
-                On the page, I explore Black boy life, love, and becoming through verse and narrative. On the court, I play forward and center, bringing the same discipline to both arenas. The principles remain constant: show up, do the work, leave every space better than you found it.
-              </p>
+              <OfficialBiography />
+              <p><a className="underline underline-offset-4" href="/author#lineage">Explore the Knox–McNair family tree.</a></p>
 
               <div data-testid="about-books">
                 <p>Kiminou Knox is the author of ten published books:</p>

@@ -102,3 +102,16 @@ test("home opens first, retired Work redirects, and Bio remains available", asyn
   await expect(page).toHaveURL(/\/author$/);
   await expect(page.locator("h1").first()).toBeVisible({ timeout: 10_000 });
 });
+
+
+test("official biography and maternal genealogy are consistent", async ({ page }) => {
+  await page.goto("/author");
+  await expect(page.getByTestId("official-biography")).toContainText("ten distinct published books");
+  await expect(page.getByTestId("official-biography")).toContainText("Spirit Fire Review");
+  const tree = page.getByTestId("maternal-family-tree");
+  await expect(tree).toContainText("Rev. Elisha Bonaparte McNair");
+  await expect(tree).toContainText("Ronald Knox");
+  await expect(tree).toContainText("RaShida Knox");
+  await page.goto("/about");
+  await expect(page.getByTestId("official-biography")).toContainText("ten distinct published books");
+});
