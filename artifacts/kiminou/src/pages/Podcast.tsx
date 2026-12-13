@@ -60,8 +60,10 @@ export default function Podcast() {
   const [episodes, setEpisodes] = useState<Episode[] | null>(null);
   const [query, setQuery] = useState("");
   const [transcriptsOnly, setTranscriptsOnly] = useState(false);
+  const [oldestFirst,setOldestFirst] = useState(false);
   const filtered = episodes?.filter(e => (!transcriptsOnly || !!e.transcriptUrl) && [e.title,e.description].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
 
+  if(oldestFirst) filtered?.reverse();
   useEffect(() => {
     let cancelled = false;
     fetch("/podcast-episodes.json")
@@ -140,12 +142,13 @@ export default function Podcast() {
               All Episodes
             </h2>
             <p className="text-sm text-white/62 mb-10">
-              {episodes === null ? "Loading episodes..." : `${filtered?.length ?? 0} of ${episodes.length} episodes, newest first.`}
+              {episodes === null ? "Loading episodes..." : `${filtered?.length ?? 0} of ${episodes.length} episodes, ${oldestFirst ? "oldest" : "newest"} first.`}
             </p>
 
             <div className="mb-8 flex flex-col sm:flex-row gap-4 sm:items-center">
               <label className="flex-1 text-sm text-white/80">Search episodes<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search title or description" className="mt-2 block w-full bg-black border border-white/25 p-3 text-white" /></label>
               <label className="flex items-center gap-2 text-sm text-white/80"><input type="checkbox" checked={transcriptsOnly} onChange={e=>setTranscriptsOnly(e.target.checked)} /> With transcripts</label>
+              <label className="flex items-center gap-2 text-sm text-white/80"><input type="checkbox" checked={oldestFirst} onChange={e=>setOldestFirst(e.target.checked)} /> Oldest first</label>
             </div>
             {!!episodes?.length && !filtered?.length && <p className="mb-6 text-white/70">No matching episodes. <button onClick={()=>{setQuery("");setTranscriptsOnly(false)}} className="text-amber-300 underline">Clear filters</button></p>}
             {episodes?.length === 0 && (
@@ -168,6 +171,7 @@ export default function Podcast() {
                     <audio
                       controls
                       preload="none"
+                      onPlay={event => { document.querySelectorAll<HTMLAudioElement>("audio").forEach(audio => { if (audio !== event.currentTarget) audio.pause(); }); }}
                       className="w-full mb-3"
                       aria-label={`Play ${episode.title}`}
                     >

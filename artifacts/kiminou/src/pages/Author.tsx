@@ -4,6 +4,7 @@ import { motion, useInView, useScroll, useTransform, AnimatePresence } from "fra
 import { Link } from "wouter";
 import { Trophy, Mic, Users, ExternalLink, ChevronDown, Play } from "lucide-react";
 import Header from "@/components/Header";
+import FamilyDirectory from "@/components/FamilyDirectory";
 import OfficialBiography from "@/components/OfficialBiography";
 import Footer from "@/components/Footer";
 import TypewriterConfessional from "@/components/LuxuryFX/TypewriterConfessional";
@@ -405,6 +406,7 @@ export default function Author() {
                   <p className="mt-4 text-sm text-white/65">Earlier Knox ancestry and other extended relationships are still being researched.</p>
                 </details>
               </div>
+              <FamilyDirectory />
               <p className="mt-6 text-xs leading-relaxed text-white/55">Sources: family-confirmed genealogy, Dr. Faye McNair-Knox's published memorial, Estella Mavis Knox's obituary and the 2023 Dancers' Group family interview. Paternal ancestry is outside the scope of this chart.</p>
             </Reveal>
           </section>

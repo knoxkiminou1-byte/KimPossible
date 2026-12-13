@@ -234,7 +234,7 @@ export default function Home() {
             <DeferredSection id="section-poem" minHeight={620}>
               <PoemOfTheDay />
             </DeferredSection>
-            {!reduceEffects && <DeferredSection id="section-poem-assembler" minHeight={640}><PoemAssembler /></DeferredSection>
+            {!reduceEffects && <DeferredSection id="section-poem-assembler" minHeight={640}><PoemAssembler /></DeferredSection>}
             <DeferredSection id="section-featured" minHeight={760}>
               <FeaturedBookPromo />
             </DeferredSection>
@@ -244,7 +244,7 @@ export default function Home() {
             <DeferredSection id="section-books" minHeight={960}>
               <BookPreview />
             </DeferredSection>
-            {!reduceEffects && <DeferredSection id="section-wordcloud" minHeight={560}><WordCloud /></DeferredSection>
+            {!reduceEffects && <DeferredSection id="section-wordcloud" minHeight={560}><WordCloud /></DeferredSection>}
             <DeferredSection id="section-gallery" minHeight={860}>
               <FilmStripGallery />
             </DeferredSection>
@@ -267,7 +267,7 @@ export default function Home() {
         </main>
         <Footer />
         <ContactFAB />
-        {!reduceEffects && <IdleMount timeout={1800}><AmbientAudio theme="noir" /></IdleMount>
+        {!reduceEffects && <IdleMount timeout={1800}><AmbientAudio theme="noir" /></IdleMount>}
       </div>
       </div>
     </>

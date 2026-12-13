@@ -147,6 +147,13 @@ function BookCard({ book, index, onSample, onOpenBook }: { book: Book; index: nu
 
 export default function BooksPage() {
   const [books, setBooks] = useState<Book[]>([]);
+  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("catalog");
+  const [samplesOnly, setSamplesOnly] = useState(false);
+  const visibleBooks = books.filter(b => (!samplesOnly || !!b.samplePoems?.length) && [b.title,b.subtitle,b.description,...(b.themes ?? [])].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  if (sort === "title") visibleBooks.sort((a,b)=>a.title.localeCompare(b.title));
+  if (sort === "newest") visibleBooks.sort((a,b)=>(b.year ?? 0)-(a.year ?? 0));
   const [open, setOpen] = useState<{ id: string; poems: Poem[]; title: string } | null>(null);
   const [openBook, setOpenBook] = useState<Book | null>(null);
   const heroRef = useRef(null);
@@ -157,9 +164,9 @@ export default function BooksPage() {
     // Guard the shape too — a bad deploy can serve the SPA shell for this path,
     // and `books.map` on a non-array would blank the page.
     fetch("/books.json")
-      .then(r => r.json())
-      .then(data => setBooks(Array.isArray(data) ? data.filter(b => b && b.id) : []))
-      .catch(() => setBooks([]));
+      .then(r => { if (!r.ok) throw new Error("Catalog unavailable"); return r.json(); })
+      .then(data => { if (!Array.isArray(data)) throw new Error("Invalid catalog"); setBooks(data.filter(b => b && b.id)); setLoadState("ready"); })
+      .catch(() => {setBooks([]); setLoadState("error");});
   }, []);
 
   return (
@@ -218,12 +225,9 @@ export default function BooksPage() {
               </GoldUnmask>
               <div className="w-12 h-px bg-amber-400/50 mb-8" />
               <p className="text-base text-white/60 max-w-xl leading-relaxed">
-                Real covers, real links, sample poems from each collection: faith, identity, love, and the Black experience.
+                Browse the ten published books, find available excerpts, and follow retailer links for the editions you want.
               </p>
-              <div className="mt-8 inline-flex items-center gap-3 border border-amber-400/20 bg-amber-400/4 px-5 py-3 text-sm text-white/62">
-                <span className="text-amber-400 font-semibold">145</span>
-                <span>Google Play ratings on <span className="text-white/70 italic">Hopeless Romantic</span> — Kiminou's most-read collection</span>
-              </div>
+              <a href="#browse-books" className="inline-block mt-8 border border-amber-400/40 px-5 py-3 text-amber-200">Browse the catalog</a>
             </motion.div>
           </div>
         </section>
@@ -248,12 +252,12 @@ export default function BooksPage() {
         {!reduceEffects && (
           <section className="pb-8 border-t border-white/6">
             <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-12">
-              {books.length === 0 ? (
+              {loadState === "loading" ? (
                 <div className="flex items-center justify-center py-32">
                   <motion.div className="w-10 h-10 border-2 border-amber-400/20 border-t-amber-400/60 rounded-full"
                     animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} />
                 </div>
-              ) : (
+              ) : books.length > 0 ? (
                 <>
                   <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-4">
                     <p className="text-[10px] uppercase tracking-[0.4em] text-amber-400/66 mb-2">The Collection</p>
@@ -261,7 +265,7 @@ export default function BooksPage() {
                   </motion.div>
                   <BookShelf3D books={books} onBookClick={(book) => setOpenBook(book)} />
                 </>
-              )}
+              ) : null}
             </div>
           </section>
         )}
@@ -272,7 +276,7 @@ export default function BooksPage() {
         </Suspense>
 
         {/* ── FULL COLLECTION GRID ── */}
-        <section className="pb-28 border-t border-white/6">
+        <section id="browse-books" className="pb-28 border-t border-white/6 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-20">
             <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.6 }} className="mb-12">
@@ -280,8 +284,16 @@ export default function BooksPage() {
               <h2 className="font-serif text-3xl font-light text-white">Browse the Collection</h2>
               <div className="w-8 h-px bg-amber-400/30 mt-4" />
             </motion.div>
+            <div className="mb-8 grid gap-4 sm:grid-cols-[2fr_1fr]">
+              <label className="text-sm text-white/80">Search books<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Title, theme, or keyword" className="mt-2 block w-full border border-white/25 bg-black p-3" /></label>
+              <label className="text-sm text-white/80">Sort<select value={sort} onChange={e=>setSort(e.target.value)} className="mt-2 block w-full border border-white/25 bg-black p-3"><option value="catalog">Catalog order</option><option value="title">Title A–Z</option><option value="newest">Newest year first</option></select></label>
+              <label className="flex gap-2 items-center text-sm"><input type="checkbox" checked={samplesOnly} onChange={e=>setSamplesOnly(e.target.checked)} /> With reading samples</label>
+              <p aria-live="polite" className="text-sm text-white/70 sm:text-right">{loadState === "loading" ? "Loading catalog…" : loadState === "error" ? "Catalog unavailable" : visibleBooks.length + " of " + books.length + " titles"}</p>
+            </div>
+            {loadState === "error" && <p className="mb-8 text-white/75">The catalog could not load. The official bibliography above is still available. <button onClick={()=>window.location.reload()} className="underline text-amber-200">Retry</button></p>}
+            {loadState === "ready" && visibleBooks.length === 0 && <p className="mb-8">No matching books. <button onClick={()=>{setQuery("");setSamplesOnly(false);setSort("catalog")}} className="underline text-amber-200">Clear filters</button></p>}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
-              {books.map((b, i) => (
+              {visibleBooks.map((b, i) => (
                 <BookCard
                   key={b.id}
                   book={b}

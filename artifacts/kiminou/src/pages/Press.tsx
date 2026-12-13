@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -144,6 +144,13 @@ function Reveal({ children, delay = 0, className = "" }: { children: React.React
 }
 
 export default function Press() {
+  const [publicationQuery, setPublicationQuery] = useState("");
+  const [publicationKind, setPublicationKind] = useState("all");
+  const matches = (value: string) => value.toLowerCase().includes(publicationQuery.trim().toLowerCase());
+  const publishedMatches = PUBLISHED_PUBLICATIONS.filter(p=>matches([p.title,p.venue,p.type,p.date].join(" ")) && (publicationKind === "all" || (publicationKind === "poems" ? p.type === "Poem" : p.type !== "Poem")));
+  const scheduledMatches = FORTHCOMING_PUBLICATIONS.filter(p=>publicationKind !== "features" && matches([p.title,p.venue,p.date].join(" ")));
+  const acceptedMatches = RECENT_ACCEPTANCES.map(g=>({...g,titles:g.titles.filter(t=>matches(t+" "+g.venue+" "+g.acceptedOn))})).filter(g=>publicationKind !== "features" && g.titles.length);
+
   const heroRef = useRef(null);
   const heroInView = useInView(heroRef, { once: true });
 
@@ -345,8 +352,15 @@ export default function Press() {
               </p>
             </Reveal>
 
+            <div id="literary-archive" className="mb-8 grid sm:grid-cols-[2fr_1fr] gap-4 scroll-mt-28">
+              <label className="text-sm text-white/80">Search literary records<input type="search" value={publicationQuery} onChange={e=>setPublicationQuery(e.target.value)} placeholder="Title, venue, or date" className="mt-2 block w-full bg-black border border-white/25 p-3" /></label>
+              <label className="text-sm text-white/80">Record type<select value={publicationKind} onChange={e=>setPublicationKind(e.target.value)} className="mt-2 block w-full bg-black border border-white/25 p-3"><option value="all">All records</option><option value="poems">Poems</option><option value="features">Features &amp; memberships</option></select></label>
+              <p aria-live="polite" className="text-sm text-white/70">{publishedMatches.length} published / featured · {scheduledMatches.length + acceptedMatches.reduce((n,g)=>n+g.titles.length,0)} forthcoming</p>
+              <button type="button" onClick={()=>{setPublicationQuery("");setPublicationKind("all")}} className="text-amber-300 underline text-sm text-left sm:text-right">Clear filters</button>
+            </div>
             <div className="space-y-5">
-              {PUBLISHED_PUBLICATIONS.map((pub, i) => (
+              {publishedMatches.length === 0 && <p className="text-white/70">No matching published records.</p>}
+              {publishedMatches.map((pub, i) => (
                 <Reveal key={`${pub.venue}-${pub.title}`} delay={i * 0.06}>
                   <div className="group border border-white/8 p-8 md:p-10 hover:border-amber-400/25 transition-all duration-500 relative overflow-hidden">
                     <motion.div className="absolute inset-0 bg-gradient-to-r from-amber-400/4 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -384,11 +398,12 @@ export default function Press() {
             <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">Accepted &amp; Forthcoming</h2>
             <p className="text-white/70 mb-8 max-w-2xl">Scheduled publication dates are listed where available. An acceptance date is separate from a publication date.</p>
             <div className="grid sm:grid-cols-2 gap-4">
-              {FORTHCOMING_PUBLICATIONS.map(pub => <article key={pub.title} className="border border-white/15 p-5">
+              {scheduledMatches.length === 0 && acceptedMatches.length === 0 && <p className="text-white/70">No matching forthcoming records. Clear the filters above to see all entries.</p>}
+              {scheduledMatches.map(pub => <article key={pub.title} className="border border-white/15 p-5">
                 <p className="text-sm text-amber-300">{pub.venue}</p><h3 className="font-serif text-xl text-white mt-2">{pub.title}</h3>
                 <p className="text-sm text-white/70 mt-3">Scheduled: {formatPublicationDate(pub.date)}</p>
               </article>)}
-              {RECENT_ACCEPTANCES.map(group => <article key={group.venue} className="border border-white/15 p-5">
+              {acceptedMatches.map(group => <article key={group.venue} className="border border-white/15 p-5">
                 <h3 className="font-serif text-xl text-amber-100">{group.venue}</h3>
                 <p className="text-sm text-white/70 mt-2">Accepted {group.acceptedOn} · publication date pending</p>
                 <ul className="mt-3 space-y-2 text-white/85">{group.titles.map(title => <li key={title}>{title}</li>)}</ul>

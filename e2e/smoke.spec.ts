@@ -127,3 +127,15 @@ test("publication status and current site updates", async ({page}) => {
   await page.goto("/podcast");
   await expect(page.getByRole("searchbox")).toBeVisible();
 });
+
+ test("archive and catalog discovery controls", async ({page}) => {
+  await page.goto("/press#literary-archive");
+  await page.getByRole("searchbox",{name:"Search literary records"}).fill("Spirit Fire Review");
+  await expect(page.locator("#forthcoming")).toContainText("Father in the Airport");
+  await page.goto("/author#lineage");
+  await page.getByRole("searchbox",{name:"Search relatives"}).fill("Ronald");
+  await expect(page.getByText("1 family records")).toBeVisible();
+  await page.goto("/books#browse-books");
+  await page.getByRole("searchbox",{name:"Search books"}).fill("Solomon");
+  await expect(page.locator("#browse-books")).toContainText("The Spirit of Solomon");
+});
