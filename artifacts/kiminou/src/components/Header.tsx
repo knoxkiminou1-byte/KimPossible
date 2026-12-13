@@ -6,9 +6,9 @@ import { Menu, X } from "lucide-react";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/books", label: "Books" },
-  { href: "/sports", label: "Athletics" },
-  { href: "/speaking", label: "Voice" },
   { href: "/author", label: "Bio" },
+  { href: "/sports", label: "Athletics" },
+  { href: "/podcast", label: "KimYaps" },
   { href: "/press", label: "Press" },
   { href: "/contact", label: "Contact" },
 ];

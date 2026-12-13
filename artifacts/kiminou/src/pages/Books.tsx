@@ -136,7 +136,7 @@ function BookCard({ book, index, onSample, onOpenBook }: { book: Book; index: nu
             <a href={buyLinks.amazon || buyLinks.googleBooks || ""}
               target="_blank" rel="noopener noreferrer external"
               className="flex items-center justify-center gap-2 py-2.5 border border-white/8 text-xs uppercase tracking-[0.15em] text-white/57 hover:border-amber-400/30 hover:text-amber-400/75 transition-all duration-300">
-              <ExternalLink className="w-3.5 h-3.5" /> Buy Now
+              <ExternalLink className="w-3.5 h-3.5" /> {buyLinks.amazon ? "View on Amazon" : "View on Google Play"}
             </a>
           )}
         </div>

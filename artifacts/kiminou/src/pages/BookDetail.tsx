@@ -312,7 +312,7 @@ export default function BookDetail() {
                 </Reveal>
 
                 {/* Sample Poems CTA */}
-                <Reveal delay={0.25}>
+                {book.samplePoems?.length > 0 ? <Reveal delay={0.25}>
                   <button
                     onClick={() => setOpen(true)}
                     className="inline-flex items-center gap-3 w-fit px-6 py-3.5 border border-white/12 text-xs uppercase tracking-[0.25em] text-white/62 hover:border-amber-400/30 hover:text-amber-300 transition-all duration-300 group"
@@ -321,12 +321,14 @@ export default function BookDetail() {
                     <BookOpen className="w-3.5 h-3.5 group-hover:rotate-6 transition-transform duration-300" />
                     Read Sample Poems
                   </button>
-                </Reveal>
+                  <p className="mt-2 text-sm text-white/70">{book.samplePoems.length} available excerpt{book.samplePoems.length === 1 ? "" : "s"}</p>
+                </Reveal> : <p className="text-sm text-white/70">An online sample is not currently available.</p>}
 
                 {/* Buy Links */}
                 <Reveal delay={0.3}>
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.4em] text-white/52 mb-5">Available At</p>
+                    {availableRetailers.length === 0 && <p className="text-sm text-white/70 mb-3">No confirmed retailer link is available for this edition.</p>}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {availableRetailers.map(({ key, url, name }) => (
                         <motion.a

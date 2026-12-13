@@ -11,7 +11,7 @@ import GlitchHeading from "@/components/LuxuryFX/GlitchHeading";
 import GoldUnmask from "@/components/LuxuryFX/GoldUnmask";
 import { KIMINOU_IMAGES } from "@/lib/kiminouMedia";
 import { breadcrumbSchema, SITE_SOCIAL_LINKS, SITE_URL } from "@/lib/seo";
-import { AUTHOR_SHORT_BIO, CANONICAL_BOOKS, CATALOG_EDITION_NOTE } from "@/content/authorProfile";
+import { AUTHOR_SHORT_BIO, CANONICAL_BOOKS, CATALOG_EDITION_NOTE, ATHLETIC_PROFILE } from "@/content/authorProfile";
 
 const CHAPTERS = [
   { id: "portrait", label: "Profile" },
@@ -189,14 +189,14 @@ export default function Author() {
         <meta property="og:type" content="profile" />
         <meta property="og:url" content="https://www.kiminouknox.com/author" />
         <meta property="og:title" content="Kiminou Knox | Author Profile" />
-        <meta property="og:description" content="Author and poet with ten published books. Bay Area raised, New Orleans based. Creator of the Black Boy Lie universe." />
+        <meta property="og:description" content="Author and poet with ten published books. Bay Area raised. Creator of the Black Boy Lie universe." />
         <meta property="og:image" content={`${SITE_URL}${KIMINOU_IMAGES.officialHeadshot.src}`} />
         <meta property="og:site_name" content="Kiminou Knox" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@KnoxKiminou" />
         <meta name="twitter:creator" content="@KnoxKiminou" />
         <meta name="twitter:title" content="Kiminou Knox | Author Profile" />
-        <meta name="twitter:description" content="Poet and author of ten books. Bay Area raised, New Orleans based. Creator of the Black Boy Lie universe." />
+        <meta name="twitter:description" content="Poet and author of ten books. Bay Area raised. Creator of the Black Boy Lie universe." />
         <meta name="twitter:image" content={`${SITE_URL}${KIMINOU_IMAGES.officialHeadshot.src}`} />
         <script type="application/ld+json">
           {JSON.stringify(
@@ -247,7 +247,7 @@ export default function Author() {
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/20" />
 
           {/* Floating credential chips */}
-          <motion.div className="absolute top-40 right-8 md:right-16 flex flex-col gap-3 z-20"
+          <motion.div className="hidden lg:flex absolute top-40 right-16 flex-col gap-3 z-20"
             initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}>
             {CREDENTIALS.map((c, i) => (
@@ -334,7 +334,7 @@ export default function Author() {
         <main id="main-content" className="max-w-5xl mx-auto px-6 lg:px-10">
 
           {/* ─── PULL QUOTE 1 ───────────────────────────────── */}
-          <PullQuote quote={PULL_QUOTES[0]} />
+          {/* Biography precedes quotations. */}
 
           <section id="portrait" className="py-20 scroll-mt-16">
             <SectionHeading eyebrow="Official Portrait" title="Author, Athlete, Builder" />
@@ -389,17 +389,21 @@ export default function Author() {
                 <TreeNode role="Son" name="Kiminou Knox" delay={0.4} center featured />
               </div>
               <p className="mt-6 text-sm text-white/65 text-center">Elisha and Sarah Lee were Faye's parents. Faye and Ronald are RaShida's parents; RaShida is Kiminou's mother.</p>
-              <div className="mt-12 grid gap-5 md:grid-cols-2">
-                <div className="border border-white/12 p-6">
-                  <h3 className="font-serif text-xl text-amber-100 mb-3">McNair branch</h3>
+              <div className="mt-12 grid gap-5 md:grid-cols-2" data-testid="family-archive-branches">
+                <details open className="border border-white/12 p-6">
+                  <summary className="font-serif text-xl text-amber-100 mb-3 cursor-pointer">McNair branch</summary>
                   <p className="text-sm text-white/75 leading-relaxed">Rev. Elisha Bonaparte McNair served as an American military chaplain in postwar Germany. Dr. Faye McNair-Knox became a scholar and executive director of One East Palo Alto.</p>
                   <p className="mt-4 text-sm text-white/65">Faye's siblings named in family memorials: Joseph DeWitt McNair, Teirrah McNair, CorAnn Withers and Joyce Kolheim McNair.</p>
-                </div>
-                <div className="border border-white/12 p-6">
-                  <h3 className="font-serif text-xl text-amber-100 mb-3">Knox &amp; connected branches</h3>
+                  <details className="mt-4 border-t border-white/10 pt-4"><summary className="cursor-pointer text-amber-200">Elisha &amp; Sarah Lee</summary><p className="mt-3 text-white/70 text-sm">Family records identify Elisha as a minister and American military chaplain in postwar Germany, and Sarah Lee as a teacher. Their daughter Faye was born in Munich in 1950. The family archive cites Martha Stark's 1949 account, reprinted in Remapping Black Germany.</p></details>
+                  <details className="mt-4 border-t border-white/10 pt-4"><summary className="cursor-pointer text-amber-200">Dr. Faye McNair-Knox</summary><p className="mt-3 text-white/70 text-sm">Scholar and former executive director of One East Palo Alto. Her published memorial names her siblings and descendants.</p></details>
+                </details>
+                <details className="border border-white/12 p-6">
+                  <summary className="font-serif text-xl text-amber-100 mb-3 cursor-pointer">Knox &amp; connected branches</summary>
                   <p className="text-sm text-white/75 leading-relaxed">Ronald Knox's sister was Estella Mavis Knox. Faye's daughters include RaShida Knox, Halili Knox and Muisi-Kongo Malonga. Kiminou and Matsoua Malonga are named among her grandsons.</p>
+                  <details className="mt-4 border-t border-white/10 pt-4"><summary className="cursor-pointer text-amber-200">RaShida Knox</summary><p className="mt-3 text-white/70 text-sm">Mother of Kiminou and daughter of Ronald and Faye. Her recorded interviews contributed to longitudinal linguistic research in East Palo Alto. Kiminou's collection 7.16.74: An Ode to Rashida is dedicated to her.</p><Link href="/books/7-16-74-an-ode-to-rashida" className="mt-3 inline-block text-sm text-amber-300 underline">View the book</Link></details>
+                  <details className="mt-4 border-t border-white/10 pt-4"><summary className="cursor-pointer text-amber-200">Halili and Muisi-Kongo</summary><p className="mt-3 text-white/70 text-sm">Halili Knox is a performer and broadcaster. Muisi-Kongo Malonga works in dance and is the daughter of Faye and Malonga Casquelourd.</p></details>
                   <p className="mt-4 text-sm text-white/65">Earlier Knox ancestry and other extended relationships are still being researched.</p>
-                </div>
+                </details>
               </div>
               <p className="mt-6 text-xs leading-relaxed text-white/55">Sources: family-confirmed genealogy, Dr. Faye McNair-Knox's published memorial, Estella Mavis Knox's obituary and the 2023 Dancers' Group family interview. Paternal ancestry is outside the scope of this chart.</p>
             </Reveal>
@@ -411,51 +415,18 @@ export default function Author() {
           {/* ─── LITERARY WORK ──────────────────────────────── */}
           <section id="literary" className="py-20 scroll-mt-16">
             <SectionHeading eyebrow="Ten Published Books" title="Literary Work & Themes" />
-            <div className="grid md:grid-cols-2 gap-10">
-              <Reveal>
-                <p className="text-white/65 text-lg leading-relaxed">
-                  Kiminou Knox is the author of ten books that form a literary universe centered on faith, Black boyhood, family, love, grief, imagination, and legacy. His work moves fluidly across poetry, children's storytelling, and prophetic reflection.
-                </p>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <p className="text-white/65 text-lg leading-relaxed">
-                  His pages are filled with faith, mental health, generational trauma, masculinity, family fracture, love, and longing, all rendered with clinical honesty and lyrical precision. Knox refuses to sand down pain into something easy to consume.
-                </p>
-              </Reveal>
-            </div>
-            <Reveal delay={0.2}>
-              <p className="text-white/65 text-lg leading-relaxed mt-8 max-w-3xl">
-                Across his body of work, Black boys are not symbols or headlines; they are complex, vulnerable, searching human beings whose emotions are allowed to be expansive and exact. In a culture that often demands performance, Knox writes toward the parts of life that usually remain unspoken.
-              </p>
-            </Reveal>
-
-            <div className="mt-16 space-y-4">
-              <Reveal>
-                <p className="text-xs uppercase tracking-[0.4em] text-amber-400/69 mb-8">Voice, Form & Craft</p>
-              </Reveal>
-              <div className="grid md:grid-cols-3 gap-6">
-                {[
-                  { title: "Emotional Precision", desc: "Every line accounts for its weight. Nothing performed, everything lived." },
-                  { title: "Spiritual Seriousness", desc: "Faith as a lived framework for wrestling with doubt and grace." },
-                  { title: "Formal Freedom", desc: "Each project chooses its own container: tight poems, interior monologue, prophetic reflection." },
-                ].map((item, i) => (
-                  <Reveal key={i} delay={i * 0.1}>
-                    <div className="border border-white/8 p-6 hover:border-amber-400/25 transition-colors duration-500 group">
-                      <div className="w-8 h-px bg-amber-400/40 mb-5 group-hover:w-12 transition-all duration-500" />
-                      <h4 className="font-serif text-lg text-white mb-3">{item.title}</h4>
-                      <p className="text-white/60 text-sm leading-relaxed">{item.desc}</p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
+            <div className="space-y-5 max-w-3xl text-white/75 text-lg leading-relaxed">
+              <p>Knox writes poetry and children's literature. His poetry follows the interior lives of Black boys and men through faith, friendship, grief, love and family.</p>
+              <p>His journal appearances and forthcoming poems are recorded in the literary archive.</p>
+              <Link href="/press" className="inline-block text-amber-300 underline underline-offset-4">Read the publication record</Link>
             </div>
           </section>
 
           {/* ─── PULL QUOTE 3 ───────────────────────────────── */}
-          <PullQuote quote={PULL_QUOTES[2]} delay={0.1} />
+          {/* Unverified author quotations omitted. */}
 
           {/* ─── TYPEWRITER CONFESSIONAL ─────────────────────── */}
-          <TypewriterConfessional />
+          {/* Literary work is presented directly above. */}
 
           {/* ─── FAITH & MENTAL HEALTH ──────────────────────── */}
           <section id="faith" className="py-20 scroll-mt-16">
@@ -519,14 +490,14 @@ export default function Author() {
 
           {/* ─── ATHLETICS ──────────────────────────────────── */}
           <section id="athletics" className="py-20 scroll-mt-16">
-            <SectionHeading eyebrow="Cristo Rey De La Salle" title="Athletics & Discipline" />
+            <SectionHeading eyebrow="Ygnacio Valley · Class of 2025" title="Athletics & Discipline" />
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <Reveal>
                 <p className="text-white/65 text-lg leading-relaxed mb-6">
-                  A multi-sport athlete, Knox brings long-view intention and disciplined rigor to his physical training that mirrors his commitment to the page. For him, athletics is not simply competition; it is a practice of stewardship over body, mind, and focus.
+                  Knox played basketball and football during high school, including seasons at Cristo Rey De La Salle, Bishop O'Dowd and Ygnacio Valley. He graduated from Ygnacio Valley in 2025.
                 </p>
                 <p className="text-white/65 text-lg leading-relaxed">
-                  The same internal standards that govern his literary craft: consistency, resilience, and a refusal to cut corners, shape how he moves through weight rooms, fields, and courts.
+                  His athletic profile includes recruiting links, past honors and contact information for coaches. No college affiliation has been announced.
                 </p>
                 <Link href="/sports">
                   <motion.span className="inline-flex items-center gap-2 mt-8 text-xs uppercase tracking-[0.3em] text-amber-300 hover:text-amber-200 transition-colors cursor-pointer group"
@@ -541,9 +512,8 @@ export default function Author() {
                 <div className="space-y-3">
                   {[
                     { label: "Height", value: "6'7\"", pct: 92 },
-                    { label: "Weight", value: "235 lbs", pct: 78 },
+                    { label: "Weight (self-reported)", value: `${ATHLETIC_PROFILE.weightLbs} lbs`, pct: 78 },
                     { label: "Position", value: "F / C", pct: 85 },
-                    { label: "Sports", value: "Basketball · Football", pct: 100 },
                     { label: "Sports", value: "Basketball · Football", pct: 100 },
                   ].map((stat, i) => (
                     <StatBar key={i} label={stat.label} value={stat.value} pct={stat.pct} index={i} />
@@ -650,37 +620,17 @@ export default function Author() {
 
         {/* ─── PHILOSOPHY ─────────────────────────────────── */}
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <section className="py-20 border-t border-white/6">
-            <SectionHeading eyebrow="Operating Standard" title="Philosophy & Legacy" />
-            <div className="grid md:grid-cols-2 gap-16">
-              <Reveal>
-                <p className="text-white/65 text-lg leading-relaxed">
-                  Every arena Knox enters: literature, media, leadership, athletics. Each receives the same operating standard: excellence with substance and ambition grounded in soul. He is less interested in momentary visibility than in building a life and body of work that will still matter when trends pass.
-                </p>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <div className="space-y-6">
-                  {[
-                    "Truth retains power.",
-                    "Presence transforms lives.",
-                    "Black boys deserve serious literature and serious investment.",
-                    "Legacy is not postponed. It is written early, built deliberately, designed to last.",
-                  ].map((line, i) => (
-                    <div key={i} className="flex items-start gap-4">
-                      <div className="w-1.5 h-1.5 rounded-full bg-amber-400/50 mt-2 flex-shrink-0" />
-                      <p className="text-white/65 leading-relaxed">{line}</p>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
+          <section className="py-16 border-t border-white/6">
+            <SectionHeading eyebrow="Milestones" title="Selected achievements" />
+            <p className="text-white/75 leading-relaxed">Ten published books, literary journal appearances, a 2025 Miles Hall Foundation Youth Summit essay finalist recognition and a history of varsity athletics.</p>
+            <Link href="/legacy" className="inline-block mt-5 text-amber-300 underline underline-offset-4">View the timeline</Link>
           </section>
 
           {/* ─── CONNECT ────────────────────────────────────── */}
           <section id="connect" className="py-20 border-t border-white/6 scroll-mt-16">
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { icon: Trophy, title: "Athlete", desc: "Cristo Rey De La Salle forward. Multi-sport competitor.", link: "/sports", cta: "Athletic Profile" },
+                { icon: Trophy, title: "Athlete", desc: "Forward/center; former high school basketball and football athlete.", link: "/sports", cta: "Athletic Profile" },
                 { icon: Mic, title: "Speaker", desc: "Talks on discipline, Black boy voice, and creative work that lasts.", link: "/speaking", cta: "Speaking Info" },
                 { icon: Users, title: "Director", desc: "Director of Artists & Athletes For Change. Youth development.", link: "/contact", cta: "Connect" },
               ].map((item, i) => (

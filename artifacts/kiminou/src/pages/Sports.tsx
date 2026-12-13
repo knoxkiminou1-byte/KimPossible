@@ -21,9 +21,10 @@ import { useShouldReduceEffects } from "@/hooks/useReducedMotion";
 const LockerRoom3D = lazy(() => import("@/components/LuxuryFX/LockerRoom3D"));
 
 /* ─── Data ──────────────────────────────────────────────── */
+import { ATHLETIC_PROFILE } from "@/content/authorProfile";
 const measurables = [
   { label: "Height", value: "6'7\"", numericEnd: null, sub: "Forward / Center", icon: TrendingUp, source: "Official" },
-  { label: "Weight", value: "235", numericEnd: 235, unit: "lbs", sub: "Elite Athletic Build", icon: Target, source: "NCSA", sourceUrl: "https://www.ncsasports.org" },
+  { label: "Weight", value: String(ATHLETIC_PROFILE.weightLbs), numericEnd: ATHLETIC_PROFILE.weightLbs, unit: "lbs", sub: "Self-reported; measurement not independently verified", icon: Target, source: "Self-reported", sourceUrl: undefined },
   { label: "Position", value: "F / C", numericEnd: null, sub: "Ygnacio Valley, Class of 2025", icon: Trophy, source: "MaxPreps", sourceUrl: "https://www.maxpreps.com" },
 ];
 
@@ -208,13 +209,13 @@ export default function Sports() {
     <>
       <Helmet>
         <title>Kiminou Knox — Basketball Athlete Profile | 6'7" Forward/Center, Ygnacio Valley Class of 2025</title>
-        <meta name="description" content={"Kiminou Knox is a 6'7\" 235lb basketball athlete (Forward/Center), Ygnacio Valley Class of 2025. Former Cristo Rey De La Salle varsity captain, CaliHoop top-team selection."} />
+        <meta name="description" content={"Kiminou Knox is a 6'7\" basketball athlete (Forward/Center), Ygnacio Valley Class of 2025. Former Cristo Rey De La Salle varsity captain, CaliHoop top-team selection."} />
         <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
         <link rel="canonical" href="https://www.kiminouknox.com/sports" />
         <meta property="og:type" content="profile" />
         <meta property="og:url" content="https://www.kiminouknox.com/sports" />
         <meta property="og:title" content={"Kiminou Knox — Basketball Athlete Profile | 6'7\" Forward/Center, Ygnacio Valley Class of 2025"} />
-        <meta property="og:description" content={"Kiminou Knox is a 6'7\" 235lb basketball athlete, Ygnacio Valley Class of 2025. Former Cristo Rey De La Salle varsity captain, CaliHoop top-team selection."} />
+        <meta property="og:description" content={"Kiminou Knox is a 6'7\" basketball athlete, Ygnacio Valley Class of 2025. Former Cristo Rey De La Salle varsity captain, CaliHoop top-team selection."} />
         <meta property="og:image" content={`${SITE_URL}${KIMINOU_IMAGES.basketballMediaPortrait.src}`} />
         <meta property="og:site_name" content="Kiminou Knox" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -316,14 +317,14 @@ export default function Sports() {
               <motion.p className="text-lg text-white/63 max-w-xl leading-relaxed"
                 initial={{ opacity: 0, y: 20 }} animate={heroInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.7, delay: 1.15 }}>
-                Multi-sport athlete with varsity experience and verified profiles on every major recruiting platform.
+                Multi-sport athlete with varsity experience and public profiles on NCSA, MaxPreps and Prep Hoops.
               </motion.p>
 
               {/* Stat pills */}
               <motion.div className="flex flex-wrap gap-4 mt-10"
                 initial={{ opacity: 0, y: 24 }} animate={heroInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.7, delay: 1.3 }}>
-                {["6'7\"", "235 lbs", "F / C", "Multi-Sport"].map((badge) => (
+                {["6'7\"", `${ATHLETIC_PROFILE.weightLbs} lbs (self-reported)`, "F / C", "Multi-Sport"].map((badge) => (
                   <motion.span key={badge}
                     className="px-4 py-1.5 border border-amber-400/35 text-amber-300/80 text-xs uppercase tracking-[0.2em] font-medium"
                     style={{ background: "rgba(0,0,0,0.45)", backdropFilter: "blur(8px)" }}
@@ -421,10 +422,7 @@ export default function Sports() {
                           </p>
                           <p className="text-sm text-white/58">{m.sub}</p>
                         </div>
-                        <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer"
-                          className="text-xs text-amber-400/68 hover:text-amber-400 transition-colors duration-200 mt-auto">
-                          Verified by {m.source} →
-                        </a>
+                        {m.sourceUrl ? <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-amber-300 mt-auto">Source: {m.source} →</a> : <span className="text-xs text-amber-300 mt-auto">Source: {m.source}</span>}
                         <motion.div className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-amber-400/60 to-transparent"
                           initial={{ width: 0 }} whileInView={{ width: "100%" }} viewport={{ once: true }}
                           transition={{ duration: 1, delay: 0.3 + i * 0.15 }} />

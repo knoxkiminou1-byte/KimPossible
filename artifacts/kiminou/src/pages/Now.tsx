@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { breadcrumbSchema, SITE_URL } from "@/lib/seo";
 
-const LAST_UPDATED = "July 2026";
+const LAST_UPDATED = "December 13, 2026";
 
 type NowItem = {
   icon: typeof BookOpen;
@@ -18,11 +18,14 @@ type NowItem = {
 };
 
 const NOW_ITEMS: NowItem[] = [
+  { icon: PenLine, label: "November 2026 · Published", title: "Ink & Echo", detail: "Three poems appeared in Pyrrhic Press Publishing's Ink & Echo, alongside an author spotlight.", link: {label:"See published work",href:"/press"} },
+  { icon: PenLine, label: "November–December 2026 · Accepted", title: "Four new poetry acceptances", detail: "LogoSophia Magazine accepted three poems on November 30; Spirit Fire Review accepted Father in the Airport on December 1. Publication dates are pending.", link:{label:"See forthcoming work",href:"/press#forthcoming"} },
+  { icon: BookOpen, label: "Family history", title: "Knox–McNair archive", detail: "The public maternal genealogy now includes four generations and expandable family branches.", link:{label:"Explore the archive",href:"/author#lineage"} },
   {
     icon: BookOpen,
-    label: "Latest Book",
+    label: "Featured Book",
     title: "7.16.74: An Ode to Rashida",
-    detail: "The newest of ten published books, released July 16, 2026 in Kindle and paperback: a full-length poetic tribute to his mother.",
+    detail: "A published tribute to his mother, released July 16, 2026 in Kindle and paperback.",
     link: { label: "Read the book", href: "/books/7-16-74-an-ode-to-rashida" },
   },
   {

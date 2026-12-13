@@ -115,3 +115,15 @@ test("official biography and maternal genealogy are consistent", async ({ page }
   await page.goto("/about");
   await expect(page.getByTestId("official-biography")).toContainText("ten distinct published books");
 });
+
+test("publication status and current site updates", async ({page}) => {
+  await page.goto("/press");
+  await expect(page.getByRole("heading",{name:"Accepted & Forthcoming"})).toBeVisible();
+  await expect(page.locator("#forthcoming")).toContainText("Spirit Fire Review");
+  await page.goto("/author");
+  await expect(page.getByTestId("family-archive-branches")).toContainText("McNair branch");
+  await page.goto("/now");
+  await expect(page.getByText("Last updated · December 13, 2026")).toBeVisible();
+  await page.goto("/podcast");
+  await expect(page.getByRole("searchbox")).toBeVisible();
+});

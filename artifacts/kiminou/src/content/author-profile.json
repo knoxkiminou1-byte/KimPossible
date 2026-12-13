@@ -1,8 +1,8 @@
 {
   "publishedBookCount": 10,
   "authorCountLabel": "Author of ten books",
-  "searchDescription": "Official website of Kiminou Knox, Bay Area raised, New Orleans based author and poet of ten published books, host of KimYaps, Director at AAFC, and creator of the Black Boy Lie universe.",
-  "shortBio": "Kiminou Knox is a poet and author from the Bay Area. His collections include Why Did You Ghost Me and My Father: Love Letters to God. His poems have appeared in Emerald City Ghosts and Spare Parts Literary. He is the author of ten distinct published books, hosts the KimYaps podcast, created the Black Boy Lie universe, and serves as a director at Artists and Athletes for Change.",
+  "searchDescription": "Official website of Kiminou Knox, Bay Area raised author and poet of ten published books, host of KimYaps, director at AAFC, and creator of the Black Boy Lie universe.",
+  "shortBio": "Kiminou Knox is a Bay Area poet and author of ten distinct published books, including Why Did You Ghost Me and My Father: Love Letters to God. His poems have appeared in Ink & Echo, Emerald City Ghosts and Spare Parts Literary. He hosts KimYaps, created the Black Boy Lie universe and serves as a director at Artists and Athletes for Change.",
   "catalogEditionNote": "The official bibliography contains ten distinct published books: eight poetry collections and two children's books. My Father. is an independent original book, the tenth book, not a remastered edition of any earlier book. Remastered formats of other titles are cataloged as editions of their originals, not counted as additional titles, and Black Boy Poems is the paperback title of Poems From A Black Boy.",
   "publications": [
     {
@@ -157,5 +157,14 @@
         "Father in the Airport"
       ]
     }
-  ]
+  ],
+  "athletics": {
+    "height": "6'7\"",
+    "weightLbs": 275,
+    "weightSource": "Self-reported; current measurement not independently verified",
+    "position": "Forward / Center",
+    "highSchool": "Ygnacio Valley High School",
+    "graduationYear": 2025
+  },
+  "lastUpdated": "December 13, 2026"
 }

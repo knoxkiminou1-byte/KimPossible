@@ -52,8 +52,8 @@ const MILESTONES: Milestone[] = [
   {
     date: "January – February 2025",
     pillar: "Author",
-    title: "Five Books in One Winter",
-    detail: "The Spirit of Solomon, The Adventures of Kiminou the Great and Chua the Wise, Black Boy Poems, Kiminou's World of Imagination, and Our Father? — five collections released within a few months of each other.",
+    title: "Winter 2025 Publications",
+    detail: "The Spirit of Solomon, The Adventures of Kiminou the Great and Chua the Wise, Black Boy Poems, Kiminou's World of Imagination, and Our Father? — a period of book releases and editions, including the paperback edition of Poems From a Black Boy.",
     link: { label: "Browse the collection", href: "/books" },
   },
   {
@@ -66,24 +66,20 @@ const MILESTONES: Milestone[] = [
   {
     date: "March 2025",
     pillar: "Author",
-    title: "Eighth Book — Hopeless Romantic",
+    title: "Hopeless Romantic",
     detail: "An intimate collection on longing, closure, and the courage to stay tender — one of the most-read regular books.",
     link: { label: "Read the book", href: "/books/hopeless-romantic" },
   },
   {
-    date: "May 2025",
-    pillar: "Community",
-    title: "Essay Recognition, Continued",
-    detail: "A second recognition tied to youth advocacy and mental health work, continuing a grandmother's legacy of community leadership.",
-    link: { label: "See the announcement", href: "https://www.themileshallfoundation.org/post/youth-summit-essay-finalist" },
-  },
-  {
     date: "2025",
     pillar: "Athletics",
-    title: "Varsity Athlete, Cristo Rey De La Salle",
-    detail: "Competing as a forward/center, 6'7\", representing Cristo Rey De La Salle in basketball and football.",
+    title: "Ygnacio Valley High School Graduation",
+    detail: "Graduated from Ygnacio Valley High School after playing basketball and football in high school.",
     link: { label: "NCSA profile", href: "https://www.ncsasports.org/mens-basketball-recruiting/california/concord/ygnacio-valley-high-school/kiminou-knox" },
   },
+  { date: "November 11, 2026", pillar: "Author", title: "Ink & Echo publications and author spotlight", detail: "Three poems and an author spotlight published by Pyrrhic Press.", link:{label:"Publication record",href:"/press"} },
+  { date: "November 30, 2026", pillar: "Author", title: "LogoSophia Magazine accepts three poems", detail: "My Father., Why Can't I Hear You When I Need You Most?, and The First Prayer Back accepted for forthcoming publication.", link:{label:"Forthcoming work",href:"/press#forthcoming"} },
+  { date: "December 1, 2026", pillar: "Author", title: "Spirit Fire Review acceptance", detail: "Father in the Airport accepted for forthcoming publication.", link:{label:"Forthcoming work",href:"/press#forthcoming"} },
   {
     date: "Ongoing",
     pillar: "Builder",
@@ -96,7 +92,7 @@ const MILESTONES: Milestone[] = [
     pillar: "Voice",
     title: "Host, KimYaps Podcast",
     detail: "Honest conversations about pain, purpose, and grace — carrying the written voice from the page into audio.",
-    link: { label: "Listen to KimYaps", href: "/speaking" },
+    link: { label: "Listen to KimYaps", href: "/podcast" },
   },
 ];
 

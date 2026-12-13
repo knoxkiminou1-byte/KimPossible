@@ -8,17 +8,18 @@ import Footer from "@/components/Footer";
 import { KIMINOU_IMAGES } from "@/lib/kiminouMedia";
 import { breadcrumbSchema, SITE_URL } from "@/lib/seo";
 
+import { ATHLETIC_PROFILE } from "@/content/authorProfile";
 const MEASURABLES = [
   { label: "Height", value: "6'7\"", source: "Official" },
-  { label: "Weight", value: "235 lbs", source: "NCSA" },
+  { label: "Weight", value: `${ATHLETIC_PROFILE.weightLbs} lbs`, source: "Self-reported" },
   { label: "Position", value: "Forward / Center", source: "MaxPreps" },
   { label: "Class", value: "2025", source: "NCSA" },
   { label: "School", value: "Ygnacio Valley (Class of 2025)", source: "MaxPreps" },
-  { label: "Status", value: "Available for Recruitment", source: "NCSA" },
+  { label: "College affiliation", value: "Not announced", source: "Official profile" },
 ];
 
 const HIGHLIGHTS = [
-  { year: "2025", title: "Active Recruitment", desc: "Available for collegiate athletics — verified profiles on NCSA, MaxPreps, and Prep Hoops." },
+  { year: "2025", title: "High School Graduation", desc: "Graduated from Ygnacio Valley High School; prior athletic records remain available through public recruiting profiles." },
   { year: "2024", title: "Varsity Captain", desc: "Led Cristo Rey De La Salle as captain, on and off the court." },
   { year: "2024", title: "CaliHoop Top Team Selection", desc: "Selected for elite team recognition by CaliHoop, a premier AAU evaluation platform." },
   { year: "2023", title: "Redwood Christian MVP", desc: "Most Valuable Player recognition for outstanding individual performance." },
@@ -211,17 +212,20 @@ export default function Recruiting() {
         <section className="pb-28">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
             <Reveal className="grid md:grid-cols-2 gap-4">
-              <a
-                href="/press/kiminou-knox-recruiting-packet.pdf"
-                download
+              <button type="button"
+                onClick={() => {
+                  const lines = ["KIMINOU KNOX — RECRUITING PACKET", ...MEASURABLES.map(m => m.label + ": " + m.value + " (" + m.source + ")"), "", ...HIGHLIGHTS.map(h => h.year + " — " + h.title + ": " + h.desc), "", ...VERIFIED_PROFILES.map(p => p.name + ": " + p.url), "Contact: https://www.kiminouknox.com/contact?type=basketball"];
+                  const url = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/plain"}));
+                  const a = document.createElement("a"); a.href = url; a.download = "kiminou-knox-recruiting-packet.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+                }}
                 className="group flex items-center justify-between gap-4 border border-amber-400/15 bg-amber-400/[0.02] p-8 hover:border-amber-400/35 hover:bg-amber-400/[0.05] transition-all duration-300"
               >
                 <div>
                   <p className="text-xs uppercase tracking-[0.3em] text-amber-400/72 mb-2">Download</p>
-                  <h3 className="font-serif text-xl text-white">Recruiting Packet PDF</h3>
+                  <h3 className="font-serif text-xl text-white">Current Recruiting Packet (TXT)</h3>
                 </div>
                 <Download className="w-5 h-5 text-amber-400/72 group-hover:text-amber-300 transition-colors duration-300 flex-shrink-0" />
-              </a>
+              </button>
               <Link href="/contact?type=basketball">
                 <div className="group flex items-center justify-between gap-4 border border-white/8 bg-white/[0.015] p-8 hover:border-amber-400/25 hover:bg-white/[0.03] transition-all duration-300 cursor-pointer h-full">
                   <div>

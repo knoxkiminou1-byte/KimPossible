@@ -27,10 +27,10 @@ const caseStudies = [
   },
   {
     category: "Athlete",
-    title: "Cristo Rey De La Salle",
-    sub: "Multi-Sport · 6'7\" · 235 lbs",
+    title: "Ygnacio Valley · Class of 2025",
+    sub: "Multi-Sport · 6'7\"",
     desc: "Multi-sport athlete bringing the same operating standard to the court and field that governs every other arena: consistency, resilience, refusal to cut corners.",
-    detail: "Forward / Center. Verified profiles on MaxPreps, NCSA Sports, and Prep Hoops. Basketball and football. Cristo Rey De La Salle captain.",
+    detail: "Forward / Center. Verified profiles on MaxPreps, NCSA Sports, and Prep Hoops. Basketball and football. Former Cristo Rey De La Salle captain.",
     tags: ["Basketball", "Football", "Athlete"],
     metric: "6'7\"",
     metricLabel: "Forward / Center",

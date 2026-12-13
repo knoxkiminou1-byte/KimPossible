@@ -5,7 +5,8 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import ContactFAB from "@/components/ContactFAB";
 import { useIdleReady } from "@/hooks/useIdleReady";
-import { CATALOG_EDITION_NOTE } from "@/content/authorProfile";
+import { useShouldReduceEffects } from "@/hooks/useReducedMotion";
+import { CATALOG_EDITION_NOTE, AUTHOR_SEARCH_DESCRIPTION, RECENT_ACCEPTANCES } from "@/content/authorProfile";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -125,12 +126,13 @@ function DeferredSection({
 
 export default function Home() {
   const [paperMode, setPaperMode] = useState(false);
+  const reduceEffects = useShouldReduceEffects();
 
   return (
     <>
       <Helmet>
         <title>Kiminou Knox | Author, Poet, and Host of KimYaps</title>
-        <meta name="description" content="Official site of Kiminou Knox — Bay Area raised, New Orleans based author and poet of ten books. Host of KimYaps. Director at AAFC. Explore books, essays, and booking information." />
+        <meta name="description" content={AUTHOR_SEARCH_DESCRIPTION} />
         <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
         <link rel="canonical" href={`${SITE_URL}/`} />
         <link rel="preload" as="image" href="/kiminou-knox-author-athlete-bay-area.webp" />
@@ -138,7 +140,7 @@ export default function Home() {
         
         <meta property="og:type" content="profile" />
         <meta property="og:title" content="Kiminou Knox | Author, Poet, and Host of KimYaps" />
-        <meta property="og:description" content="Bay Area raised, New Orleans based author and poet. Ten published books. Host of KimYaps. Director at AAFC." />
+        <meta property="og:description" content="Bay Area raised author and poet. Ten published books. Host of KimYaps. Director at AAFC." />
         <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:image" content={SITE_IMAGE} />
         <meta property="og:image:width" content={String(SITE_IMAGE_WIDTH)} />
@@ -150,7 +152,7 @@ export default function Home() {
         <meta name="twitter:site" content={SITE_TWITTER} />
         <meta name="twitter:creator" content={SITE_TWITTER} />
         <meta name="twitter:title" content="Kiminou Knox | Author, Poet, and Host of KimYaps" />
-        <meta name="twitter:description" content="Bay Area raised, New Orleans based author and poet. Ten published books. Host of KimYaps. Director at AAFC." />
+        <meta name="twitter:description" content="Bay Area raised author and poet. Ten published books. Host of KimYaps. Director at AAFC." />
         <meta name="twitter:image" content={SITE_IMAGE} />
         <meta name="twitter:image:alt" content={SITE_IMAGE_ALT} />
         
@@ -176,14 +178,14 @@ export default function Home() {
       </Helmet>
 
       <div className={`${paperMode ? "paper-realm-shell" : ""} bg-background text-foreground font-sans antialiased relative`}>
-      <IdleMount>
+      {!reduceEffects && <IdleMount>
         <ParticleEffect
           density={60}
           effects={PARTICLE_EFFECTS}
           colors={PARTICLE_COLORS}
           className="z-0"
         />
-      </IdleMount>
+      </IdleMount>}
       <div className="relative z-10">
         <Header />
         <button
@@ -208,9 +210,15 @@ export default function Home() {
         ) : (
           <>
             <Hero />
-            <IdleMount timeout={1800}>
-              <GenerativeScore />
-            </IdleMount>
+            <section aria-labelledby="latest-news" className="mx-auto max-w-6xl px-6 py-14 border-b border-current/10">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6"><h2 id="latest-news" className="font-serif text-3xl">Latest from Kiminou</h2><a href="/now" className="text-sm underline underline-offset-4">All updates</a></div>
+              <div className="grid gap-4 md:grid-cols-3">
+                <article className="border border-current/20 p-5"><p className="text-sm opacity-80">November 11, 2026 · Published</p><h3 className="font-serif text-xl mt-2">Ink &amp; Echo</h3><p className="mt-3 text-sm">Three poems and an author spotlight.</p><a href="/press" className="mt-4 inline-block underline">Published work</a></article>
+                <article className="border border-current/20 p-5"><p className="text-sm opacity-80">November–December · Accepted</p><h3 className="font-serif text-xl mt-2">{RECENT_ACCEPTANCES.reduce((n,g)=>n+g.titles.length,0)} new poetry acceptances</h3><p className="mt-3 text-sm">LogoSophia Magazine and Spirit Fire Review.</p><a href="/press#forthcoming" className="mt-4 inline-block underline">Forthcoming work</a></article>
+                <article className="border border-current/20 p-5"><p className="text-sm opacity-80">Podcast</p><h3 className="font-serif text-xl mt-2">KimYaps</h3><p className="mt-3 text-sm">Find and play episodes or read available transcripts.</p><a href="/podcast" className="mt-4 inline-block underline">Listen to KimYaps</a></article>
+              </div>
+            </section>
+            {!reduceEffects && <IdleMount timeout={1800}><GenerativeScore /></IdleMount>}
             <Suspense fallback={null}>
               <GoldMarquee />
             </Suspense>
@@ -226,9 +234,7 @@ export default function Home() {
             <DeferredSection id="section-poem" minHeight={620}>
               <PoemOfTheDay />
             </DeferredSection>
-            <DeferredSection id="section-poem-assembler" minHeight={640}>
-              <PoemAssembler />
-            </DeferredSection>
+            {!reduceEffects && <DeferredSection id="section-poem-assembler" minHeight={640}><PoemAssembler /></DeferredSection>
             <DeferredSection id="section-featured" minHeight={760}>
               <FeaturedBookPromo />
             </DeferredSection>
@@ -238,9 +244,7 @@ export default function Home() {
             <DeferredSection id="section-books" minHeight={960}>
               <BookPreview />
             </DeferredSection>
-            <DeferredSection id="section-wordcloud" minHeight={560}>
-              <WordCloud />
-            </DeferredSection>
+            {!reduceEffects && <DeferredSection id="section-wordcloud" minHeight={560}><WordCloud /></DeferredSection>
             <DeferredSection id="section-gallery" minHeight={860}>
               <FilmStripGallery />
             </DeferredSection>
@@ -257,17 +261,13 @@ export default function Home() {
             <DeferredSection minHeight={720}>
               <GenerativeArtPanel />
             </DeferredSection>
-            <IdleMount timeout={2000}>
-              <ImpossibleLoop />
-            </IdleMount>
+            {!reduceEffects && <IdleMount timeout={2000}><ImpossibleLoop /></IdleMount>}
           </>
         )}
         </main>
         <Footer />
         <ContactFAB />
-        <IdleMount timeout={1800}>
-          <AmbientAudio theme="noir" />
-        </IdleMount>
+        {!reduceEffects && <IdleMount timeout={1800}><AmbientAudio theme="noir" /></IdleMount>
       </div>
       </div>
     </>

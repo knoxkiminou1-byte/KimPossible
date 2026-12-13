@@ -95,10 +95,6 @@ export function personSchema() {
           "@type": "Place",
           name: "Bay Area, California",
         },
-        homeLocation: {
-          "@type": "Place",
-          name: "New Orleans, Louisiana",
-        },
         height: {
           "@type": "QuantitativeValue",
           value: 80,

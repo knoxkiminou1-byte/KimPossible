@@ -6,6 +6,8 @@ import { SITE_SOCIAL_LINKS } from "@/lib/seo";
 
 const links = [
   { href: "/start-here", label: "Start Here" },
+  { href: "/author#lineage", label: "Family Archive" },
+  { href: "/legacy", label: "Timeline" },
   { href: "/works", label: "Complete Bibliography" },
   { href: "/quotes", label: "Quotes" },
   { href: "/media", label: "Photo Gallery" },

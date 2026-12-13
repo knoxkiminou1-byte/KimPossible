@@ -4,8 +4,8 @@ export default function OfficialBiography() {
   return (
     <div data-testid="official-biography" className="space-y-5 text-inherit leading-relaxed">
       <p>{profile.shortBio}</p>
-      <p>His bibliography includes eight poetry collections and two children's books, published under Kiminou Knox Publishing. His writing addresses Black boyhood, faith, masculinity, family, love, grief, and imagination. His poems also appear in Ink &amp; Echo, published by Pyrrhic Press.</p>
-      <p>Alongside his writing, Knox plays basketball and hosts conversations about faith, identity, relationships, and creative work on KimYaps. His work with AAFC brings together artists and athletes in community service.</p>
+      <p>His bibliography comprises eight poetry collections and two children's books. He writes about Black boyhood, faith, masculinity, family, love and grief.</p>
+      <p>He graduated from Ygnacio Valley High School in 2025, with a background in varsity basketball and football.</p>
       <div className="border-t border-current/15 pt-5">
         <h3 className="font-serif text-xl mb-3">Recent literary acceptances</h3>
         <ul className="space-y-4 text-sm">

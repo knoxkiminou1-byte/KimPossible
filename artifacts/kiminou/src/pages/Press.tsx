@@ -8,7 +8,7 @@ import { Link } from "wouter";
 import { imageSrcSet, KIMINOU_IMAGES, pickImages } from "@/lib/kiminouMedia";
 import { breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import SectionGuard from "@/components/SectionGuard";
-import { AUTHOR_SHORT_BIO, CANONICAL_BOOK_TITLES, CATALOG_EDITION_NOTE, PUBLICATIONS } from "@/content/authorProfile";
+import { AUTHOR_SHORT_BIO, CANONICAL_BOOK_TITLES, CATALOG_EDITION_NOTE, PUBLISHED_PUBLICATIONS, FORTHCOMING_PUBLICATIONS, RECENT_ACCEPTANCES, ATHLETIC_PROFILE } from "@/content/authorProfile";
 
 const recognition = [
   {
@@ -97,7 +97,7 @@ const publicationsSchema = {
   "@type": "ItemList",
   "@id": "https://www.kiminouknox.com/press#publications",
   name: "Kiminou Knox — Published & Featured",
-  itemListElement: PUBLICATIONS.map((pub, index) => ({
+  itemListElement: PUBLISHED_PUBLICATIONS.map((pub, index) => ({
     "@type": "ListItem",
     position: index + 1,
     item: {
@@ -346,7 +346,7 @@ export default function Press() {
             </Reveal>
 
             <div className="space-y-5">
-              {PUBLICATIONS.map((pub, i) => (
+              {PUBLISHED_PUBLICATIONS.map((pub, i) => (
                 <Reveal key={`${pub.venue}-${pub.title}`} delay={i * 0.06}>
                   <div className="group border border-white/8 p-8 md:p-10 hover:border-amber-400/25 transition-all duration-500 relative overflow-hidden">
                     <motion.div className="absolute inset-0 bg-gradient-to-r from-amber-400/4 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -379,6 +379,23 @@ export default function Press() {
         </section>
         </SectionGuard>
 
+        <section id="forthcoming" className="py-20 border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-6 lg:px-10">
+            <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">Accepted &amp; Forthcoming</h2>
+            <p className="text-white/70 mb-8 max-w-2xl">Scheduled publication dates are listed where available. An acceptance date is separate from a publication date.</p>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {FORTHCOMING_PUBLICATIONS.map(pub => <article key={pub.title} className="border border-white/15 p-5">
+                <p className="text-sm text-amber-300">{pub.venue}</p><h3 className="font-serif text-xl text-white mt-2">{pub.title}</h3>
+                <p className="text-sm text-white/70 mt-3">Scheduled: {formatPublicationDate(pub.date)}</p>
+              </article>)}
+              {RECENT_ACCEPTANCES.map(group => <article key={group.venue} className="border border-white/15 p-5">
+                <h3 className="font-serif text-xl text-amber-100">{group.venue}</h3>
+                <p className="text-sm text-white/70 mt-2">Accepted {group.acceptedOn} · publication date pending</p>
+                <ul className="mt-3 space-y-2 text-white/85">{group.titles.map(title => <li key={title}>{title}</li>)}</ul>
+              </article>)}
+            </div>
+          </div>
+        </section>
         {/* ─── VERIFICATION LINKS BY CATEGORY ─── */}
         <SectionGuard label="verification">
         <section className="py-20 pb-32">
@@ -458,9 +475,9 @@ Generated: ${new Date().toLocaleDateString("en-US", { month: "long", day: "numer
 
 ABOUT KIMINOU KNOX
 ──────────────────
-Kiminou Knox is a Bay Area raised, New Orleans based author and poet with ten published books. Of African American, Jamaican, and Congolese descent, Knox is the creator of the Black Boy Lie universe — a body of poetic work that explores identity, faith, silence, love, and the interior lives of young Black men.
+${AUTHOR_SHORT_BIO}
 
-Son of Rashida Knox, grandson of Faye McNair Knox, great-grandson of Sarah Lee Williams and Elisha Bonepart McNair.
+Son of RaShida Knox, grandson of Dr. Faye McNair-Knox and Ronald Knox, and great-grandson of Sarah Lee Williams McNair and Rev. Elisha Bonaparte McNair.
 
 SHORT BIO
 ─────────
@@ -488,9 +505,9 @@ REMASTERED EDITIONS — 2026
 
 ATHLETIC PROFILE
 ────────────────
-Height: 6'7" | Weight: 235 lbs | Position: Forward / Center
+Height: ${ATHLETIC_PROFILE.height} | Weight: ${ATHLETIC_PROFILE.weightLbs} lbs (self-reported) | Position: ${ATHLETIC_PROFILE.position}
 School: Ygnacio Valley High School (Class of 2025); earlier seasons at Cristo Rey De La Salle and Bishop O'Dowd
-Status: Available for Collegiate Recruitment
+College affiliation: not announced; coaches may contact through the website
 MaxPreps: https://www.maxpreps.com/ca/concord/ygnacio-valley-wolves/athletes/kiminou-knox/?careerid=3flsq42m4bpcc
 NCSA: https://www.ncsasports.org/mens-basketball-recruiting/california/concord/ygnacio-valley-high-school/kiminou-knox
 
@@ -510,7 +527,12 @@ RECOGNITION
 
 PUBLISHED & FEATURED
 ────────────────────
-${PUBLICATIONS.map((pub) => `• ${pub.title} — ${pub.type}, ${pub.venue} (${pub.date})${pub.url ? `\n  ${pub.url}` : ""}`).join("\n")}
+${PUBLISHED_PUBLICATIONS.map((pub) => `• ${pub.title} — ${pub.type}, ${pub.venue} (${pub.date})${pub.url ? `\n  ${pub.url}` : ""}`).join("\n")}
+
+ACCEPTED & FORTHCOMING
+──────────────────────
+${FORTHCOMING_PUBLICATIONS.map(pub => "• " + pub.title + " — " + pub.venue + " (scheduled " + pub.date + ")").join("\n")}
+${RECENT_ACCEPTANCES.flatMap(group => group.titles.map(title => "• " + title + " — " + group.venue + " (accepted " + group.acceptedOn + "; date pending)")).join("\n")}
 
 MEDIA & DIGITAL PRESENCE
 ─────────────────────────

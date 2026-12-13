@@ -6,7 +6,7 @@ const authorProfilePath = path.join(repoRoot, "artifacts", "kiminou", "src", "co
 const authorProfile = JSON.parse(fs.readFileSync(authorProfilePath, "utf8"));
 const canonicalBookTitles = authorProfile.canonicalBooks.map(({ title }) => title);
 
-const publications = authorProfile.publications || [];
+const publications = (authorProfile.publications || []).filter(pub => !/accepted|forthcoming/i.test(pub.type || ""));
 
 function publicationWork(pub) {
   return {
@@ -447,7 +447,7 @@ const baseRouteMeta = [
     loc: "/",
     title: "Kiminou Knox | Author, Poet, and Host of KimYaps",
     description:
-      "Official home of Kiminou Knox, a Bay Area raised, New Orleans based author and poet of ten published books, host of the KimYaps podcast, and director at Artists and Athletes for Change.",
+      "Official home of Kiminou Knox, a Bay Area raised author and poet of ten published books, host of the KimYaps podcast, and director at Artists and Athletes for Change.",
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["Kiminou Knox", "author", "poet", "KimYaps", "Bay Area", "New Orleans", "poetry"],
     sections: [
@@ -466,7 +466,7 @@ const baseRouteMeta = [
     loc: "/about",
     title: "About - Kiminou Knox",
     description:
-      "About Kiminou Knox, a Bay Area raised, New Orleans based author and poet writing across faith, Black boyhood, identity, love, and discipline.",
+      "About Kiminou Knox, a Bay Area raised author and poet writing across faith, Black boyhood, identity, love, and discipline.",
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["Kiminou Knox biography", "Kiminou Knox about", "Bay Area author", "athlete author"],
     sections: [

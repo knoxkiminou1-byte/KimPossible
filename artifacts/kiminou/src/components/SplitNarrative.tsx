@@ -89,7 +89,6 @@ export default function SplitNarrative() {
             >
               {[
                 ["6'7\"", "on the court"],
-                ["235 lbs", "of controlled force"],
                 ["Multi-Sport", "captain & leader"],
                 ["Class of 2025", "varsity athlete"],
               ].map(([stat, label]) => (

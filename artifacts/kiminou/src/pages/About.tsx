@@ -30,7 +30,7 @@ export default function About() {
         "@id": "https://www.kiminouknox.com/about#webpage",
         "url": "https://www.kiminouknox.com/about",
         "name": "About Kiminou Knox — Author, Athlete, Speaker",
-        "description": "Learn about Kiminou Knox — Bay Area raised, New Orleans based author and poet of ten books, host of KimYaps, Director at AAFC, and youth speaker.",
+        "description": "Learn about Kiminou Knox — Bay Area raised author and poet of ten books, host of KimYaps, Director at AAFC, and youth speaker.",
         "isPartOf": { "@id": "https://www.kiminouknox.com/#website" },
         "about": { "@id": "https://www.kiminouknox.com/#person" },
         "primaryImageOfPage": {
@@ -49,8 +49,8 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About Kiminou Knox — Author and Poet | Bay Area Raised, New Orleans Based</title>
-        <meta name="description" content="Kiminou Knox is a Bay Area raised, New Orleans based author and poet with ten published books. Host of KimYaps. Director at AAFC. Creator of the Black Boy Lie universe." />
+        <title>About Kiminou Knox — Author and Poet | Bay Area Raised</title>
+        <meta name="description" content="Kiminou Knox is a Bay Area raised author and poet with ten published books. Host of KimYaps. Director at AAFC. Creator of the Black Boy Lie universe." />
         <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
         <link rel="canonical" href="https://www.kiminouknox.com/about" />
         
@@ -58,7 +58,7 @@ export default function About() {
         <meta property="og:profile:first_name" content="Kiminou" />
         <meta property="og:profile:last_name" content="Knox" />
         <meta property="og:title" content="About Kiminou Knox — Author and Poet" />
-        <meta property="og:description" content="Bay Area raised, New Orleans based author and poet with ten published books. Host of KimYaps. Director at AAFC." />
+        <meta property="og:description" content="Bay Area raised author and poet with ten published books. Host of KimYaps. Director at AAFC." />
         <meta property="og:url" content="https://www.kiminouknox.com/about" />
         <meta property="og:image" content={officialHeadshotUrl} />
         <meta property="og:image:width" content={String(headshot.width)} />
@@ -69,7 +69,7 @@ export default function About() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@KnoxKiminou" />
         <meta name="twitter:title" content="About Kiminou Knox — Author and Poet" />
-        <meta name="twitter:description" content="Bay Area raised, New Orleans based author and poet with ten published books. Host of KimYaps. Director at AAFC." />
+        <meta name="twitter:description" content="Bay Area raised author and poet with ten published books. Host of KimYaps. Director at AAFC." />
         <meta name="twitter:image" content={officialHeadshotUrl} />
         
         <script type="application/ld+json">

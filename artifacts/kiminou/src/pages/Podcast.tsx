@@ -58,6 +58,9 @@ function formatDuration(value: string) {
 
 export default function Podcast() {
   const [episodes, setEpisodes] = useState<Episode[] | null>(null);
+  const [query, setQuery] = useState("");
+  const [transcriptsOnly, setTranscriptsOnly] = useState(false);
+  const filtered = episodes?.filter(e => (!transcriptsOnly || !!e.transcriptUrl) && [e.title,e.description].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
 
   useEffect(() => {
     let cancelled = false;
@@ -137,9 +140,14 @@ export default function Podcast() {
               All Episodes
             </h2>
             <p className="text-sm text-white/62 mb-10">
-              {episodes === null ? "Loading episodes..." : `${episodes.length} episodes, newest first.`}
+              {episodes === null ? "Loading episodes..." : `${filtered?.length ?? 0} of ${episodes.length} episodes, newest first.`}
             </p>
 
+            <div className="mb-8 flex flex-col sm:flex-row gap-4 sm:items-center">
+              <label className="flex-1 text-sm text-white/80">Search episodes<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search title or description" className="mt-2 block w-full bg-black border border-white/25 p-3 text-white" /></label>
+              <label className="flex items-center gap-2 text-sm text-white/80"><input type="checkbox" checked={transcriptsOnly} onChange={e=>setTranscriptsOnly(e.target.checked)} /> With transcripts</label>
+            </div>
+            {!!episodes?.length && !filtered?.length && <p className="mb-6 text-white/70">No matching episodes. <button onClick={()=>{setQuery("");setTranscriptsOnly(false)}} className="text-amber-300 underline">Clear filters</button></p>}
             {episodes?.length === 0 && (
               <p className="text-white/65">
                 Episodes are unavailable right now. Listen on{" "}
@@ -148,7 +156,7 @@ export default function Podcast() {
             )}
 
             <ol className="flex flex-col gap-5">
-              {episodes?.map((episode) => (
+              {filtered?.map((episode) => (
                 <li key={episode.guid || episode.title} className="border border-white/8 bg-white/[0.015] p-6 md:p-7">
                   <article>
                     <p className="text-[11px] uppercase tracking-[0.25em] text-amber-400/72 mb-3">
