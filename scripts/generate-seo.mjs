@@ -398,7 +398,6 @@ const routes = [
   { loc: "/", changefreq: "weekly", priority: "1.0" },
   { loc: "/about", changefreq: "monthly", priority: "0.9" },
   { loc: "/works", changefreq: "monthly", priority: "0.9" },
-  { loc: "/work", changefreq: "monthly", priority: "0.8" },
   { loc: "/podcast", changefreq: "weekly", priority: "0.85", lastmod: latestEpisodeDate === today ? undefined : latestEpisodeDate },
   { loc: "/author", changefreq: "monthly", priority: "0.9" },
   { loc: "/legacy", changefreq: "monthly", priority: "0.7" },
@@ -507,21 +506,6 @@ const baseRouteMeta = [
       },
     ],
     schemaType: "ProfilePage",
-  },
-  {
-    loc: "/work",
-    title: "Work — Kiminou Knox",
-    description:
-      "Selected builder work by Kiminou Knox: client websites and the AAFC engine — every project live, nothing conceptual.",
-    image: KIMINOU_PHOTOS.officialHeadshot.loc,
-    keywords: ["Kiminou Knox work", "Kiminou Knox websites", "AAFC", "web design"],
-    sections: [
-      {
-        heading: "Work",
-        text: "Client websites and the AAFC engine — every project live and visitable.",
-      },
-    ],
-    schemaType: "WebPage",
   },
   {
     loc: "/legacy",
@@ -1063,7 +1047,7 @@ function imageForSitemap(image) {
 const routeImageMap = new Map();
 
 function addRouteImage(routeLoc, image) {
-  if (!routeLoc || !image?.loc) return;
+  if (!routeLoc || routeLoc === "/work" || !image?.loc) return;
   if (!routeImageMap.has(routeLoc)) routeImageMap.set(routeLoc, new Map());
   routeImageMap.get(routeLoc).set(image.loc, imageForSitemap(image));
 }

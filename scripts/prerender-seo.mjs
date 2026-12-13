@@ -166,7 +166,6 @@ function renderBody(route) {
     ["/contact", "Contact"],
     ["/podcast", "KimYaps podcast"],
     ["/poetry", "Poetry"],
-    ["/work", "Website and digital projects"],
     ["/press", "Press and publications"],
     ["/media", "Photo gallery"],
   ];
@@ -177,10 +176,10 @@ function renderBody(route) {
   const allRoutes = route.loc === "/start-here" ? `<section><h2>Explore the website</h2><ul>${manifest.routes.filter(r => r.loc !== route.loc).map(routeLink).join("")}</ul></section>` : "";
   const publications = ["/author", "/press"].includes(route.loc) ? `<section><h2>Selected published work and press</h2><ul>${publicPublications.map(p => `<li><a href="${escapeAttr(p.url)}">${escapeHtml(p.title)}</a> — ${escapeHtml(p.venue)}</li>`).join("")}</ul></section>` : "";
   const byline = route.loc.startsWith("/blog/") || (route.loc.startsWith("/books/") && route.loc !== "/books/universe") ? '<p>By <a href="/author">Kiminou Knox</a></p>' : "";
-  const related = route.loc.startsWith("/books/") ? ["/books", "/author", "/reading-list", "/poetry"] : route.loc.startsWith("/blog/") || route.loc.startsWith("/poetry/") ? ["/blog", "/poetry", "/books", "/author"] : route.loc.startsWith("/sports") ? ["/sports", "/sports/recruiting", "/about"] : ["/author", "/works", "/podcast", "/press", "/work"];
+  const related = route.loc.startsWith("/books/") ? ["/books", "/author", "/reading-list", "/poetry"] : route.loc.startsWith("/blog/") || route.loc.startsWith("/poetry/") ? ["/blog", "/poetry", "/books", "/author"] : route.loc.startsWith("/sports") ? ["/sports", "/sports/recruiting", "/about"] : ["/author", "/works", "/podcast", "/press"];
   const relatedRoutes = related.filter(loc => loc !== route.loc).map(loc => manifest.routes.find(r => r.loc === loc)).filter(Boolean);
   const relatedHtml = relatedRoutes.map(r => `<li><a href="${escapeAttr(r.loc)}">${escapeHtml(r.title)}</a></li>`).join("");
-  const organizationLink = ["/", "/about", "/author", "/work", "/portfolio", "/press"].includes(route.loc) ? '<p>Explore <a href="https://www.aafcbuilders.org/">Artists and Athletes for Change</a> and the <a href="https://www.aafcbuilders.org/portfolio">AAFC website design portfolio</a>.</p>' : "";
+  const organizationLink = ["/", "/about", "/author", "/portfolio", "/press"].includes(route.loc) ? '<p>Explore <a href="https://www.aafcbuilders.org/">Artists and Athletes for Change</a> and the <a href="https://www.aafcbuilders.org/portfolio">AAFC website design portfolio</a>.</p>' : "";
   return `
       <div class="seo-prerender" data-seo-prerender>
         <div class="seo-prerender__wrap">

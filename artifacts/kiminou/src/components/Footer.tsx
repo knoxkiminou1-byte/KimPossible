@@ -17,7 +17,6 @@ const links = [
   { href: "/press", label: "Press" },
   { href: "/blog", label: "Blog" },
   { href: "/podcast", label: "KimYaps Podcast" },
-  { href: "/work", label: "Website & Digital Projects" },
   { href: "/poetry", label: "Poetry" },
   { href: "/reading-list", label: "Reading List" },
   { href: "/now", label: "Now" },

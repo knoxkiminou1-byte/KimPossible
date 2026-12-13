@@ -87,3 +87,18 @@ test("every book cover image on /books resolves", async ({ page, request }) => {
     expect(cover.ok(), `${book.id} cover ${book.cover} returned ${cover.status()}`).toBeTruthy();
   }
 });
+
+
+test("home opens first, retired Work redirects, and Bio remains available", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("hero-section")).toBeVisible({ timeout: 10_000 });
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(nav.locator("a").first()).toHaveAttribute("href", "/");
+  await expect(page.locator('a[href="/work"]')).toHaveCount(0);
+  await page.goto("/work");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByTestId("hero-section")).toBeVisible({ timeout: 10_000 });
+  await page.goto("/author");
+  await expect(page).toHaveURL(/\/author$/);
+  await expect(page.locator("h1").first()).toBeVisible({ timeout: 10_000 });
+});
