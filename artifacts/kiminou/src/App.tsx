@@ -136,9 +136,6 @@ function Router() {
         </Route>
         <Route path="/about" component={About} />
         <Route path="/works" component={Works} />
-        <Route path="/work">
-          <Redirect to="/" />
-        </Route>
         <Route path="/speaking" component={Speaking} />
         <Route path="/contact" component={Contact} />
         <Route path="/now" component={Now} />

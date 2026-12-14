@@ -91,7 +91,7 @@ const speakingFaq = [
   { question: "What kinds of events does Kiminou speak at?", answer: "School assemblies, team events, youth programs, community gatherings, and faith-centered conversations are all a fit when the room wants a direct and grounded message." },
   { question: "What does a typical talk cover?", answer: "Most talks connect discipline, identity, faith, writing, grief, and the work of finding a voice without performing one." },
   { question: "How do you book Kiminou Knox?", answer: "Use the booking form on this page. Include the audience, date window, and what you want the room to leave with." },
-  { question: "What is KimYaps?", answer: "KimYaps is Kiminou's podcast — honest conversations about navigating pain, finding purpose, and giving yourself and others a little extra grace. Available on Apple Podcasts and Spotify." },
+  { question: "What is KimYaps?", answer: "KimYaps is where I explore literature, psychology, philosophy and faith." },
 ];
 
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {

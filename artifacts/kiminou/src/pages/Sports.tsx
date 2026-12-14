@@ -317,7 +317,7 @@ export default function Sports() {
               <motion.p className="text-lg text-white/63 max-w-xl leading-relaxed"
                 initial={{ opacity: 0, y: 20 }} animate={heroInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.7, delay: 1.15 }}>
-                Multi-sport athlete with varsity experience and public profiles on NCSA, MaxPreps and Prep Hoops.
+                Alongside writing, I'm continuing my development as a basketball player.
               </motion.p>
 
               {/* Stat pills */}

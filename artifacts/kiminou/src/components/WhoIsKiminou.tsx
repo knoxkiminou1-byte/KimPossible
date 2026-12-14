@@ -149,7 +149,7 @@ export default function WhoIsKiminou() {
               className="text-base text-white/63 leading-relaxed max-w-sm"
               data-testid="who-description"
             >
-              A writer and multi-sport athlete from the Bay Area, California, building a legacy through books, sport, and youth leadership.
+              A writer and athlete from the Bay Area, California.
             </p>
             {headshot && (
               <img

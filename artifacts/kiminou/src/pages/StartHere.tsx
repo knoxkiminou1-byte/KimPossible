@@ -124,10 +124,10 @@ export default function StartHere() {
               Start Here
             </p>
             <h1 className="max-w-5xl font-serif text-5xl font-light leading-[0.98] text-white md:text-7xl lg:text-8xl">
-              Kiminou Knox is building one public world from books, sport, faith, and voice.
+              Kiminou Knox — books, basketball, and KimYaps.
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/58 md:text-lg">
-              Bay Area poet and author. NCAA-registered multi-sport athlete. Host of KimYaps. Speaker and program builder. This page is the cleanest doorway into the full body of work.
+              Bay Area poet and author. Multi-sport athlete. Host of KimYaps. Speaker and program builder. This page gathers the books, the sports, and the podcast in one place.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/books">
@@ -160,10 +160,10 @@ export default function StartHere() {
           <div>
             <p className="mb-4 text-xs uppercase tracking-[0.38em] text-amber-300/60">The Position</p>
             <h2 className="font-serif text-3xl font-light leading-tight text-white md:text-5xl">
-              Young enough to feel current. Serious enough to already have a catalog.
+              A young writer with a ten-book catalog.
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-7 text-white/45">
-              The strongest public lane is not only author, only athlete, or only speaker. It is the combination: a young Bay Area writer-athlete turning lived pressure into books, podcast episodes, essays, talks, and youth-centered work.
+              Kiminou Knox writes books, plays basketball, hosts a podcast, and speaks to schools and youth programs. This page is a map of all of it.
             </p>
           </div>
 
@@ -189,10 +189,10 @@ export default function StartHere() {
             <div>
               <p className="mb-4 text-xs uppercase tracking-[0.38em] text-amber-300/60">KimYaps</p>
               <h2 className="font-serif text-3xl font-light leading-tight text-white md:text-5xl">
-                The voice lane is the growth lane.
+                The podcast
               </h2>
               <p className="mt-6 max-w-2xl text-sm leading-7 text-white/45">
-                KimYaps is where the writing voice becomes portable: faith, pressure, relationships, culture, Black boy life, discipline, and grace in a room-based thinking style that sounds human before it sounds polished.
+                KimYaps is where I explore literature, psychology, philosophy and faith.
               </p>
             </div>
             <div className="grid content-start gap-3">

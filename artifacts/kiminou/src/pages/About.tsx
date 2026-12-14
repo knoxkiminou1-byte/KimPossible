@@ -117,10 +117,10 @@ export default function About() {
             <div className="flex flex-col justify-center p-6 md:p-8">
               <p className="mb-4 text-xs font-medium uppercase tracking-[0.35em] text-muted-foreground">Bay Area Voice</p>
               <h2 className="mb-4 font-serif text-3xl font-bold leading-tight text-foreground md:text-4xl">
-                Writer, athlete, and builder in one frame.
+                About me
               </h2>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                The same discipline behind the books shows up on the court, in youth work, and in the public voice Kiminou Knox is building from the Bay Area outward.
+                The same discipline behind the books shows up on the court and in youth work.
               </p>
             </div>
           </div>

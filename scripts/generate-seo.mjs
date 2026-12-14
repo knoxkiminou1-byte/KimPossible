@@ -1047,7 +1047,7 @@ function imageForSitemap(image) {
 const routeImageMap = new Map();
 
 function addRouteImage(routeLoc, image) {
-  if (!routeLoc || routeLoc === "/work" || !image?.loc) return;
+  if (!routeLoc || !image?.loc) return;
   if (!routeImageMap.has(routeLoc)) routeImageMap.set(routeLoc, new Map());
   routeImageMap.get(routeLoc).set(image.loc, imageForSitemap(image));
 }

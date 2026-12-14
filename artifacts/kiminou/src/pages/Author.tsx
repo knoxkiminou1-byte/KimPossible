@@ -338,7 +338,7 @@ export default function Author() {
           {/* Biography precedes quotations. */}
 
           <section id="portrait" className="py-20 scroll-mt-16">
-            <SectionHeading eyebrow="Official Portrait" title="Author, Athlete, Builder" />
+            <SectionHeading eyebrow="Official Portrait" title="Author and Athlete" />
             <Reveal>
               <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-8 items-stretch border border-white/8 bg-white/[0.025] p-4 md:p-6">
                 <div className="relative min-h-[440px] overflow-hidden bg-white/[0.03]">
@@ -476,7 +476,7 @@ export default function Author() {
                     <p className="text-xs uppercase tracking-[0.35em] text-amber-400/72 mb-3">Podcast</p>
                     <h3 className="font-serif text-3xl text-white mb-4">KimYaps</h3>
                     <p className="text-white/63 leading-relaxed max-w-2xl">
-                      Knox extends his literary sensibility into audio, a space where he speaks with the same intimacy and conviction that animate his writing. Episodes address Christianity, love, relationships, identity, emotional growth, and the costly truths people negotiate in private but rarely speak in public.
+                      KimYaps is where I explore literature, psychology, philosophy and faith.
                     </p>
                     <a href="https://open.spotify.com/show/4TB8QKI52yaGIFDOCCkrYg?si=743c2b2226084348"
                       target="_blank" rel="noopener noreferrer"
