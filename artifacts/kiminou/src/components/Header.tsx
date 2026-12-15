@@ -231,7 +231,7 @@ export default function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 ${
+            className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 sm:gap-6 overflow-y-auto py-20 ${
               isPaper ? "bg-amber-50" : "bg-black"
             }`}
             initial={{ opacity: 0, y: "-100%" }}
@@ -261,6 +261,7 @@ export default function Header() {
                 </Link>
               </motion.div>
             ))}
+            <Link href="/search" onClick={()=>setMenuOpen(false)} className={`text-xl uppercase tracking-[0.25em] ${isPaper?"text-amber-900":"text-amber-200"}`}>Search website</Link>
             <button
               onClick={toggle}
               className={`text-sm uppercase tracking-[0.3em] mt-4 ${isPaper ? "text-amber-800/50" : "text-white/55"}`}

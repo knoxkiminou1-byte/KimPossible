@@ -60,7 +60,7 @@ function formatDuration(value: string) {
 export default function Podcast() {
   const { play, episode: currentEpisode } = usePodcastPlayer();
   const [episodes, setEpisodes] = useState<Episode[] | null>(null);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(()=>new URLSearchParams(window.location.search).get("q")??"");
   const [transcriptsOnly, setTranscriptsOnly] = useState(false);
   const [oldestFirst,setOldestFirst] = useState(false);
   const filtered = episodes?.filter(e => (!transcriptsOnly || !!e.transcriptUrl) && [e.title,e.description].join(" ").toLowerCase().includes(query.trim().toLowerCase()));

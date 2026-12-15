@@ -13,8 +13,18 @@ export const FAMILY_PEOPLE = [
   {name:"Matsoua Malonga",branch:"Connected",relation:"Grandson of Faye",note:"Named among Faye's grandsons.",source:"Published memorial"},
   {name:"Kiminou Knox",branch:"Knox",relation:"Next generation",note:"Son of RaShida Knox; author and poet.",source:"Family-confirmed relationship"}
 ];
+const publicSources = [
+ {title:"Dr. Faye McNair-Knox — organizational memorial",publisher:"One East Palo Alto",url:"https://www.1epa.org/home/one-east-palo-alto-pays-homage-to-our-fearless-leader-dr-faye-mcnair-knox",detail:"Organizational history, public service, family memorial."},
+ {title:"Warren Award: Dr. Faye McNair Knox",publisher:"County of San Mateo",url:"https://www.smcgov.org/district-4/news/warren-award-dr-faye-mcnair-knox",detail:"Public recognition of community leadership."},
+ {title:"Dr. Faye McNair Knox",publisher:"East Palo Alto Today",url:"https://www.epatoday.org/post/dr-faye-mcnair-knox",detail:"Published memorial and family history."},
+ {title:"Estella Mavis Knox — obituary",publisher:"East Bay Times / Legacy",url:"https://www.legacy.com/us/obituaries/eastbaytimes/name/estella-knox-obituary?id=16678687",detail:"Published Knox family record."},
+ {title:"Keepers of Home: Muisi-kongo & Kiazi Malonga",publisher:"Dancers’ Group · 2023",url:"https://dancersgroup.org/2023/04/keepers-of-home-muisi-kongo-kiazi-malonga/",detail:"Oral history and family photographs."},
+ {title:"Fua Dia Congo",publisher:"Malonga Arts Collective",url:"https://malongaartscollective.org/fua-dia-congo-about/",detail:"Institutional history of the dance company."},
+ {title:"Muisi-kongo Malonga",publisher:"Alliance for California Traditional Arts",url:"https://actaonline.org/profile/muisi-kongo-malonga/",detail:"Artist profile and cultural lineage."},
+ {title:"Remapping Black Germany",publisher:"Project MUSE / University of Massachusetts Press",url:"https://muse.jhu.edu/book/56819",detail:"Scholarly collection containing Martha Stark’s 1949 account."}
+];
 export default function FamilyDirectory(){
-  const [query,setQuery]=useState("");
+  const [query,setQuery]=useState(()=>new URLSearchParams(window.location.search).get("relative")??"");
   const [branch,setBranch]=useState("All");
   const results=FAMILY_PEOPLE.filter(p=>(branch==="All"||p.branch===branch)&&[p.name,p.relation,p.note].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <section className="mt-14" aria-labelledby="family-directory-heading">
@@ -27,5 +37,6 @@ export default function FamilyDirectory(){
     <p aria-live="polite" className="text-sm text-white/65 mb-4">{results.length} family records</p>
     <div className="grid gap-3 sm:grid-cols-2">{results.map(p=><details key={p.name} className="border border-white/15 p-4"><summary className="cursor-pointer text-amber-100 font-serif text-lg">{p.name}<span className="block text-xs text-white/65 font-sans mt-1">{p.relation}</span></summary><p className="text-sm text-white/75 mt-4">{p.note}</p><p className="text-xs text-white/60 mt-3">Evidence: {p.source}</p></details>)}</div>
     {!results.length && <p className="text-white/75">No matching relatives. <button onClick={()=>{setQuery("");setBranch("All")}} className="text-amber-200 underline">Reset search</button></p>}
+    <section className="mt-14 border-t border-white/15 pt-8" aria-labelledby="family-sources"><h3 id="family-sources" className="font-serif text-2xl text-white mb-3">Historical records &amp; photographs</h3><p className="text-sm text-white/70 mb-5">Open the original sources for published memorials, historical material and family photographs. Linked documents remain with their respective publishers; private family records are not reproduced here.</p><div className="grid gap-3 sm:grid-cols-2">{publicSources.map(s=><article key={s.url} className="border border-white/15 p-4"><p className="text-xs text-amber-300">{s.publisher}</p><a href={s.url} target="_blank" rel="noopener noreferrer" className="block font-serif text-lg mt-2 text-white underline underline-offset-4">{s.title}</a><p className="text-sm text-white/70 mt-2">{s.detail}</p></article>)}</div></section>
   </section>;
 }

@@ -5,7 +5,7 @@ const path="artifacts/kiminou/src/content/author-profile.json";
 const endpoint="https://api.github.com/repos/"+repository+"/contents/"+path;
 const text=z.string().trim().min(1).max(5000);
 const publicUrl=z.string().url().refine(s=>s.startsWith("https://"),"HTTPS required");
-const record=z.object({venue:text,publisher:text.optional(),title:text,type:text,date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),url:publicUrl.optional()});
+const record=z.object({venue:text,publisher:text.optional(),title:text,type:text,date:z.string().regex(/^\d{4}(?:-\d{2}-\d{2})?$/),url:publicUrl.optional()});
 const acceptance=z.object({venue:text,acceptedOn:text,titles:z.array(text).min(1).max(30)});
 const athletics=z.object({height:z.string().min(1).max(20),weightLbs:z.number().int().min(50).max(700),position:z.string().min(1).max(100),highSchool:text,graduationYear:z.number().int().min(1900).max(2100),weightSource:text});
 const allowed=z.object({shortBio:text,searchDescription:z.string().trim().min(1).max(320),athletics,publications:z.array(record).max(500),recentAcceptances:z.array(acceptance).max(200)});
