@@ -449,7 +449,7 @@ const baseRouteMeta = [
     description:
       "Official home of Kiminou Knox, a Bay Area raised author and poet of ten published books, host of the KimYaps podcast, and director at Artists and Athletes for Change.",
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
-    keywords: ["Kiminou Knox", "author", "poet", "KimYaps", "Bay Area", "New Orleans", "poetry"],
+    keywords: ["Kiminou Knox", "author", "poet", "KimYaps", "Bay Area", "poetry"],
     sections: [
       {
         heading: "Kiminou Knox",
@@ -1215,7 +1215,6 @@ const entityProfile = {
     },
     description: SITE_DESCRIPTION,
     birthPlace: "Hayward, California",
-    homeLocation: { "@type": "Place", name: "New Orleans, Louisiana" },
     knowsAbout: [
       "Poetry",
       "Basketball",

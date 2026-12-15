@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const people = [
+export const FAMILY_PEOPLE = [
   {name:"Rev. Elisha Bonaparte McNair",branch:"McNair",relation:"Great-grandfather",note:"Military chaplain in postwar Germany; named in Martha Stark's 1949 account.",source:"Remapping Black Germany; family interview"},
   {name:"Sarah Lee Williams McNair",branch:"McNair",relation:"Great-grandmother",note:"Teacher; mother of Faye.",source:"2023 Dancers’ Group family interview"},
   {name:"Dr. Faye McNair-Knox",branch:"McNair",relation:"Maternal grandmother",note:"Scholar and former executive director of One East Palo Alto.",source:"Published memorial"},
@@ -16,7 +16,7 @@ const people = [
 export default function FamilyDirectory(){
   const [query,setQuery]=useState("");
   const [branch,setBranch]=useState("All");
-  const results=people.filter(p=>(branch==="All"||p.branch===branch)&&[p.name,p.relation,p.note].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  const results=FAMILY_PEOPLE.filter(p=>(branch==="All"||p.branch===branch)&&[p.name,p.relation,p.note].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <section className="mt-14" aria-labelledby="family-directory-heading">
     <h3 id="family-directory-heading" className="font-serif text-3xl text-white mb-4">Family directory</h3>
     <p className="text-sm text-white/70 mb-6">Select a person to read a short record and its evidence trail. This is a selected maternal archive.</p>

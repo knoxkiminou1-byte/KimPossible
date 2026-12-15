@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence, useSpring } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Home" },
@@ -195,7 +195,7 @@ export default function Header() {
               </motion.span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-7" aria-label="Main navigation">
               {navItems.map((item, i) => (
                 <MagneticNavLink
                   key={item.href}
@@ -205,12 +205,13 @@ export default function Header() {
                   index={i}
                 />
               ))}
+              <Link href="/search" aria-label="Search website" className="p-2"><Search className="w-5 h-5" /></Link>
               <InkPaperToggle isPaper={isPaper} onToggle={toggle} />
             </nav>
 
             <button
               ref={menuToggleRef}
-              className={`md:hidden transition-colors p-1 ${isPaper ? "text-amber-900/70 hover:text-amber-900" : "text-white/70 hover:text-white"}`}
+              className={`lg:hidden transition-colors p-2 ${isPaper ? "text-amber-900/70 hover:text-amber-900" : "text-white/70 hover:text-white"}`}
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}

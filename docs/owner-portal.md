@@ -1,0 +1,5 @@
+# Owner portal setup
+
+The owner portal at /admin/owner is disabled until OWNER_PORTAL_SECRET (a strong random string, at least 32 characters) and OWNER_GITHUB_TOKEN are configured as server-only Production environment variables in Vercel. Use a fine-grained GitHub token restricted to this repository with Contents read/write permission. Do not place these credentials in client-side VITE_ variables, logs, source control or public configuration. Set credentials directly in Vercel and redeploy. Restrict access to the owner; rotate credentials as needed.
+
+The API verifies the access key for every request, checks the current GitHub blob SHA before saving and writes only the fixed author-profile.json path on main. It validates editable data and preserves canonical book titles and noneditable metadata. The UI never stores the key in persistent browser storage. A successful save commits content but does not guarantee production deploy success; check Vercel. More advanced content editing and analytics are not configured. The owner endpoint returns 503 until configured and noindex/no-store headers are set.

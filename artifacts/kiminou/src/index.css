@@ -1179,3 +1179,11 @@ body:has(#mobile-nav-menu) { overflow: hidden; }
     background-image:none; color:CanvasText !important; filter:none !important;
   }
 }
+
+/* Keep persistent audio from covering the final controls. */
+html.podcast-playing #main-content { padding-bottom: 9rem; }
+@media(min-width:640px){html.podcast-playing #main-content {padding-bottom:5rem;}}
+html.podcast-playing footer {padding-bottom:9rem;}
+@media(min-width:640px){html.podcast-playing footer {padding-bottom:5rem;}}
+#root summary:focus-visible {outline:2px solid #d5ac57;outline-offset:4px;}
+@media print { .print-press-kit {color:#181818!important;background:white!important;} .print-press-kit button,.print-press-kit .no-print {display:none!important;} .print-press-kit article,.print-press-kit li {break-inside:avoid;} .print-press-kit a {color:inherit!important;text-decoration:none;} .print-press-kit {max-width:none!important;padding:0!important;} #root > .grain, #root canvas, #root .grain {display:none!important;} }

@@ -2,16 +2,16 @@ const nodemailer = require("nodemailer");
 const { z } = require("zod");
 
 const contactFormSchema = z.object({
-  name: z.string().min(1),
-  email: z.string().email(),
+  name: z.string().trim().min(1).max(150),
+  email: z.string().trim().email().max(254),
   inquiryType: z.enum(["speaking", "press", "book", "basketball", "other"]),
-  organization: z.string().optional(),
-  subject: z.string().optional(),
-  message: z.string().min(10),
-  dateWindow: z.string().optional(),
-  talkTheme: z.string().optional(),
-  website: z.string().optional(),
-  turnstileToken: z.string().optional(),
+  organization: z.string().max(500).optional(),
+  subject: z.string().max(500).optional(),
+  message: z.string().trim().min(10).max(10000),
+  dateWindow: z.string().max(500).optional(),
+  talkTheme: z.string().max(500).optional(),
+  website: z.string().max(500).optional(),
+  turnstileToken: z.string().max(4096).optional(),
 });
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;

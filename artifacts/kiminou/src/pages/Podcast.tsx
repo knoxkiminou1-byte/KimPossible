@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { usePodcastPlayer } from "@/components/PodcastPlayer";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { ArrowUpRight, FileText, Headphones } from "lucide-react";
@@ -57,6 +58,7 @@ function formatDuration(value: string) {
 }
 
 export default function Podcast() {
+  const { play, episode: currentEpisode } = usePodcastPlayer();
   const [episodes, setEpisodes] = useState<Episode[] | null>(null);
   const [query, setQuery] = useState("");
   const [transcriptsOnly, setTranscriptsOnly] = useState(false);
@@ -168,15 +170,7 @@ export default function Podcast() {
                     </p>
                     <h3 className="font-serif text-2xl font-light text-white mb-3">{episode.title}</h3>
                     <p className="text-sm text-white/65 leading-relaxed mb-5">{episode.description}</p>
-                    <audio
-                      controls
-                      preload="none"
-                      onPlay={event => { document.querySelectorAll<HTMLAudioElement>("audio").forEach(audio => { if (audio !== event.currentTarget) audio.pause(); }); }}
-                      className="w-full mb-3"
-                      aria-label={`Play ${episode.title}`}
-                    >
-                      <source src={episode.audioUrl} type={episode.audioType || "audio/mpeg"} />
-                    </audio>
+                    <button type="button" onClick={()=>play(episode)} className="mb-4 px-4 py-3 border border-amber-400/35 text-amber-200 hover:bg-amber-400/10">{currentEpisode?.audioUrl === episode.audioUrl ? "Resume episode" : "Play episode"}</button>
                     <div className="flex flex-wrap gap-5 text-xs uppercase tracking-[0.2em]">
                       {episode.transcriptUrl && (
                         <a

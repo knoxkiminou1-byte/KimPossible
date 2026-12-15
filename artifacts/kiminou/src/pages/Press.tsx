@@ -481,7 +481,8 @@ export default function Press() {
                     <span>Media Contact</span>
                   </div>
                 </div>
-                <div className="flex-shrink-0">
+                <div className="flex-shrink-0 flex flex-col gap-3">
+                  <Link href="/press/print" className="border border-amber-400/40 text-amber-200 px-5 py-3 text-sm text-center">Print-ready press kit / Save as PDF</Link>
                   <motion.button
                     onClick={() => {
                       const kit = `KIMINOU KNOX — OFFICIAL PRESS KIT

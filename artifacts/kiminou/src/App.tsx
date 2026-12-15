@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useIdleReady } from "@/hooks/useIdleReady";
 import { useShouldReduceEffects } from "@/hooks/useReducedMotion";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
+import { PodcastPlayerProvider } from "@/components/PodcastPlayer";
 
 const LuxuryCursor = lazy(() => import("@/components/LuxuryFX/Cursor"));
 const LiteraryTrail = lazy(() => import("@/components/LuxuryFX/LiteraryTrail"));
@@ -43,6 +44,9 @@ const LegacyTimeline = lazy(() => import("@/pages/LegacyTimeline"));
 const ReadingList = lazy(() => import("@/pages/ReadingList"));
 const Podcast = lazy(() => import("@/pages/Podcast"));
 const StartHere = lazy(() => import("@/pages/StartHere"));
+const SiteSearch = lazy(() => import("@/pages/SiteSearch"));
+const OwnerPortal = lazy(() => import("@/pages/OwnerPortal"));
+const PrintPressKit = lazy(() => import("@/pages/PrintPressKit"));
 const SeoLibraryPage = lazy(() => import("@/pages/SeoLibraryPage"));
 
 const POEM_FRAGMENTS = [
@@ -139,6 +143,9 @@ function Router() {
         <Route path="/speaking" component={Speaking} />
         <Route path="/contact" component={Contact} />
         <Route path="/now" component={Now} />
+        <Route path="/search" component={SiteSearch} />
+        <Route path="/admin/owner" component={OwnerPortal} />
+        <Route path="/press/print" component={PrintPressKit} />
         <Route path="/press-kit">
           <Redirect to="/press" />
         </Route>
@@ -192,7 +199,7 @@ function App() {
           <DocumentTitleSync />
           <div className="grain"></div>
           <Toaster />
-          <Router />
+          <PodcastPlayerProvider><Router /></PodcastPlayerProvider>
         </WouterRouter>
       </TooltipProvider>
     </QueryClientProvider>
