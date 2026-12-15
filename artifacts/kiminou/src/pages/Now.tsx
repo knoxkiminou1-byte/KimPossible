@@ -7,7 +7,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { breadcrumbSchema, SITE_URL } from "@/lib/seo";
 
-const LAST_UPDATED = "December 13, 2026";
+import { LAST_PROFILE_UPDATE, RECENT_ACCEPTANCES } from "@/content/authorProfile";
+const LAST_UPDATED = LAST_PROFILE_UPDATE;
 
 type NowItem = {
   icon: typeof BookOpen;
@@ -19,7 +20,7 @@ type NowItem = {
 
 const NOW_ITEMS: NowItem[] = [
   { icon: PenLine, label: "November 2026 · Published", title: "Ink & Echo", detail: "Three poems appeared in Pyrrhic Press Publishing's Ink & Echo, alongside an author spotlight.", link: {label:"See published work",href:"/press"} },
-  { icon: PenLine, label: "November–December 2026 · Accepted", title: "Four new poetry acceptances", detail: "LogoSophia Magazine accepted three poems on November 30; Spirit Fire Review accepted Father in the Airport on December 1. Publication dates are pending.", link:{label:"See forthcoming work",href:"/press#forthcoming"} },
+  { icon: PenLine, label: "November–December 2026 · Accepted", title: "Recent poetry acceptances", detail: RECENT_ACCEPTANCES.map(g=>g.venue+": "+g.titles.join(", ")+" (accepted "+g.acceptedOn+")").join(". ")+". Publication dates are pending.", link:{label:"See forthcoming work",href:"/press#forthcoming"} },
   { icon: BookOpen, label: "Family history", title: "Knox–McNair archive", detail: "The public maternal genealogy now includes four generations and expandable family branches.", link:{label:"Explore the archive",href:"/author#lineage"} },
   {
     icon: BookOpen,
@@ -39,7 +40,7 @@ const NOW_ITEMS: NowItem[] = [
     icon: Mic,
     label: "Podcast",
     title: "KimYaps",
-    detail: "Honest conversations about pain, purpose, and grace — new episodes on Apple Podcasts, Spotify, and streaming live on KimYaps FM.",
+    detail: "KimYaps is where I explore literature, psychology, philosophy and faith.",
     link: { label: "All episodes", href: "/podcast" },
   },
   {

@@ -86,22 +86,23 @@ function PageFallback() {
 }
 
 function DeferredChrome() {
+  const [location] = useLocation();
   const ready = useIdleReady();
   const reduceEffects = useShouldReduceEffects();
 
-  if (!ready) return null;
+  if (!ready || location.startsWith("/admin/") || location === "/press/print") return null;
 
   return (
     <Suspense fallback={null}>
-      <GlobalScene3D />
-      <Scene3DToggle />
+      {!reduceEffects && <GlobalScene3D />}
+      {!reduceEffects && <Scene3DToggle />}
       <FirstEditionOverlay />
-      <LiteraryTrail />
+      {!reduceEffects && <LiteraryTrail />}
       <ScrollProgress />
-      <ScrollProgressArc />
+      {!reduceEffects && <ScrollProgressArc />}
       {!reduceEffects && <LuxuryCursor />}
       <BackToTop />
-      <PageTransition />
+      {!reduceEffects && <PageTransition />}
       {!reduceEffects && <CursorSpotlight />}
       <SectionDotNav />
     </Suspense>
@@ -121,6 +122,28 @@ function DocumentTitleSync() {
     return () => observer.disconnect();
   }, []);
 
+  return null;
+}
+
+function AnchorNavigation() {
+  const [location] = useLocation();
+  useEffect(() => {
+    let observer: MutationObserver | undefined;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    function navigate() {
+      observer?.disconnect(); if(timeout)clearTimeout(timeout);
+      const hash=window.location.hash;
+      if (!hash) { window.scrollTo({top:0,behavior:"instant"}); return; }
+      let id:string; try{id=decodeURIComponent(hash.slice(1))}catch{return}
+      const find=()=>{const node=document.getElementById(id);if(!node)return false;node.scrollIntoView({block:"start",behavior:"instant"});return true;};
+      if(find())return;
+      observer=new MutationObserver(()=>{if(find())observer?.disconnect();});
+      observer.observe(document.getElementById("root")??document.body,{childList:true,subtree:true});
+      timeout=setTimeout(()=>observer?.disconnect(),5000);
+    }
+    const frame=requestAnimationFrame(navigate);window.addEventListener("hashchange",navigate);
+    return()=>{cancelAnimationFrame(frame);window.removeEventListener("hashchange",navigate);observer?.disconnect();if(timeout)clearTimeout(timeout);};
+  },[location]);
   return null;
 }
 
@@ -199,7 +222,7 @@ function App() {
           <DocumentTitleSync />
           <div className="grain"></div>
           <Toaster />
-          <PodcastPlayerProvider><Router /></PodcastPlayerProvider>
+          <PodcastPlayerProvider><AnchorNavigation /><Router /></PodcastPlayerProvider>
         </WouterRouter>
       </TooltipProvider>
     </QueryClientProvider>

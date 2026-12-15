@@ -76,7 +76,6 @@ function pageSchemas(route) {
       manifest.site.personImage ||
       `${manifest.site.url}/photos/kiminou-knox/kiminou-knox-official-author-headshot-2026.jpg`,
     jobTitle: ["Author", "Poet", "Podcast host"],
-    homeLocation: { "@type": "Place", name: "New Orleans, Louisiana" },
     affiliation: { "@type": "Organization", "@id": "https://www.aafcbuilders.org/#organization", name: "Artists and Athletes for Change", url: "https://www.aafcbuilders.org/" },
     description: manifest.site.description,
     sameAs: manifest.site.sameAs,
@@ -246,7 +245,22 @@ for (const route of manifest.routes) {
   }
 }
 
-console.log(`[prerender] Wrote ${written} static SEO HTML files for ${manifest.routes.length} routes.`);
+// Utility routes intentionally excluded from the indexable SEO manifest still
+// need their own HTML entrypoints; the CDN serves a 404 for unknown paths.
+for (const [loc,title,robots] of [
+  ["search","Search | Kiminou Knox","noindex,follow"],
+  ["press/print","Official media kit | Kiminou Knox","noindex,follow"],
+  ["admin/owner","Owner portal | Kiminou Knox","noindex,nofollow"],
+  ["splash","Kiminou Knox","noindex,follow"]
+]) {
+  const html=template.replace(/<head>([\s\S]*?)<\/head>/i,(_match,head)=>"<head>\n"+stripManagedHead(head)+"\n<title>"+escapeHtml(title)+"</title>\n<meta name=\"robots\" content=\""+robots+"\">\n</head>");
+  for(const file of [path.join(distRoot,loc+".html"),path.join(distRoot,loc,"index.html")]){
+    fs.mkdirSync(path.dirname(file),{recursive:true});
+    fs.writeFileSync(file,html,"utf8");
+    assert(html.includes('name="robots" content="noindex'),"Utility route must not be indexed");
+  }
+}
+console.log(`[prerender] Wrote ${written} static SEO HTML files for ${manifest.routes.length} routes and four utility entrypoints.`);
 
  // Guard against orphaned sitemap entries and indexing regressions.
  const urls = [...fs.readFileSync(path.join(distRoot,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);

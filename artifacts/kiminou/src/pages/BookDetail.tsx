@@ -87,15 +87,16 @@ export default function BookDetail() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
+    let active=true;setLoading(true);setOpen(false);
     fetch("/books.json")
-      .then(r => r.json())
+      .then(r => {if(!r.ok)throw new Error("Catalog unavailable");return r.json()})
       .then((books: Book[]) => {
-        const found = books.find(b => b.id === params?.id);
-        setBook(found || null);
+        const found = Array.isArray(books)?books.find(b => b.id === params?.id):null;
+        if(active)setBook(found || null);
       })
-      .catch(() => setBook(null))
-      .finally(() => setLoading(false));
+      .catch(() => {if(active)setBook(null)})
+      .finally(() => {if(active)setLoading(false)});
+    return()=>{active=false;};
   }, [params?.id]);
 
   if (loading) {
@@ -154,7 +155,7 @@ export default function BookDetail() {
     "genre": book.genre || "Poetry",
     "inLanguage": "en",
     "bookFormat": book.edition ? "EBook" : "Paperback",
-    "offers": Object.entries(book.buyLinks)
+    "offers": Object.entries(book.buyLinks ?? {})
       .filter(([_, url]) => url)
       .map(([_, url]) => ({
         "@type": "Offer",
@@ -162,7 +163,7 @@ export default function BookDetail() {
         "availability": "https://schema.org/InStock",
         "priceCurrency": "USD"
       })),
-    "workExample": Object.entries(book.buyLinks)
+    "workExample": Object.entries(book.buyLinks ?? {})
       .filter(([_, url]) => url)
       .map(([key, url]) => ({
         "@type": "Book",
@@ -171,7 +172,7 @@ export default function BookDetail() {
       }))
   };
 
-  const availableRetailers = Object.entries(book.buyLinks)
+  const availableRetailers = Object.entries(book.buyLinks ?? {})
     .filter(([_, url]) => url)
     .map(([key, url]) => ({ key, url: url as string, name: retailerNames[key] || key, icon: retailerIcons[key] || "→" }));
   const availabilityDescription = availableRetailers.length > 0

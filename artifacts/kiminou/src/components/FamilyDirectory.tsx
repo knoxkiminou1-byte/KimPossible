@@ -27,7 +27,7 @@ export default function FamilyDirectory(){
   const [query,setQuery]=useState(()=>new URLSearchParams(window.location.search).get("relative")??"");
   const [branch,setBranch]=useState("All");
   const results=FAMILY_PEOPLE.filter(p=>(branch==="All"||p.branch===branch)&&[p.name,p.relation,p.note].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
-  return <section className="mt-14" aria-labelledby="family-directory-heading">
+  return <section id="family-directory" className="mt-14 scroll-mt-28" aria-labelledby="family-directory-heading">
     <h3 id="family-directory-heading" className="font-serif text-3xl text-white mb-4">Family directory</h3>
     <p className="text-sm text-white/70 mb-6">Select a person to read a short record and its evidence trail. This is a selected maternal archive.</p>
     <div className="grid gap-4 sm:grid-cols-2 mb-6">

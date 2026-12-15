@@ -144,7 +144,7 @@ function Reveal({ children, delay = 0, className = "" }: { children: React.React
 }
 
 export default function Press() {
-  const [publicationQuery, setPublicationQuery] = useState("");
+  const [publicationQuery, setPublicationQuery] = useState(()=>new URLSearchParams(window.location.search).get("q")??"");
   const [publicationKind, setPublicationKind] = useState("all");
   const matches = (value: string) => value.toLowerCase().includes(publicationQuery.trim().toLowerCase());
   const publishedMatches = PUBLISHED_PUBLICATIONS.filter(p=>matches([p.title,p.venue,p.type,p.date].join(" ")) && (publicationKind === "all" || (publicationKind === "poems" ? p.type === "Poem" : p.type !== "Poem")));

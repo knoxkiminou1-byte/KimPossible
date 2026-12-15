@@ -134,7 +134,8 @@ test("publication status and current site updates", async ({page}) => {
   await expect(page.locator("#forthcoming")).toContainText("Father in the Airport");
   await page.goto("/author#lineage");
   await page.getByRole("searchbox",{name:"Search relatives"}).fill("Ronald");
-  await expect(page.getByText("1 family records")).toBeVisible();
+  await expect(page.getByRole("searchbox",{name:"Search relatives"})).toHaveValue("Ronald");
+  await expect(page.getByText("Maternal grandfather",{exact:true})).toBeVisible();
   await page.goto("/books#browse-books");
   await page.getByRole("searchbox",{name:"Search books"}).fill("Solomon");
   await expect(page.locator("#browse-books")).toContainText("The Spirit of Solomon");
@@ -143,3 +144,5 @@ test("publication status and current site updates", async ({page}) => {
  test("global search returns family and literary results",async({page})=>{await page.goto("/search");const box=page.getByRole("searchbox");await box.fill("Faye McNair");await expect(page.getByRole("link",{name:"Dr. Faye McNair-Knox",exact:true})).toBeVisible();await box.fill("Father in the Airport");await expect(page.getByRole("link",{name:"Father in the Airport",exact:true})).toBeVisible();});
  test("print press kit preserves publication status",async({page})=>{await page.goto("/press/print");await expect(page.getByRole("heading",{name:"Accepted & Forthcoming"})).toBeVisible();await expect(page.getByRole("button",{name:"Print / Save as PDF"})).toBeVisible();});
  test("owner portal fails closed without credentials",async({request})=>{const response=await request.get("/api/owner-profile");expect([401,503]).toContain(response.status());});
+
+ for(const route of ["/search","/press/print","/admin/owner"]){test("direct entry returns 200: "+route,async({page})=>{const response=await page.goto(route);expect(response?.status()).toBe(200);await expect(page.locator("main h1")).toBeVisible();});}
