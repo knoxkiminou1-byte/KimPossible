@@ -178,7 +178,7 @@ function renderBody(route) {
   const related = route.loc.startsWith("/books/") ? ["/books", "/author", "/reading-list", "/poetry"] : route.loc.startsWith("/blog/") || route.loc.startsWith("/poetry/") ? ["/blog", "/poetry", "/books", "/author"] : route.loc.startsWith("/sports") ? ["/sports", "/sports/recruiting", "/about"] : ["/author", "/works", "/podcast", "/press"];
   const relatedRoutes = related.filter(loc => loc !== route.loc).map(loc => manifest.routes.find(r => r.loc === loc)).filter(Boolean);
   const relatedHtml = relatedRoutes.map(r => `<li><a href="${escapeAttr(r.loc)}">${escapeHtml(r.title)}</a></li>`).join("");
-  const organizationLink = ["/", "/about", "/author", "/portfolio", "/press"].includes(route.loc) ? '<p>Explore <a href="https://www.aafcbuilders.org/">Artists and Athletes for Change</a> and the <a href="https://www.aafcbuilders.org/portfolio">AAFC website design portfolio</a>.</p>' : "";
+  const organizationLink = ["/", "/about", "/author", "/press"].includes(route.loc) ? '<p>Explore <a href="https://www.aafcbuilders.org/">Artists and Athletes for Change</a>.</p>' : "";
   return `
       <div class="seo-prerender" data-seo-prerender>
         <div class="seo-prerender__wrap">

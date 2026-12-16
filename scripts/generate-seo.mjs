@@ -73,8 +73,22 @@ const routeManifestPath = path.join(publicRoot, "seo-routes.json");
 const robotsPath = path.join(publicRoot, "robots.txt");
 const podcastCachePath = path.join(publicRoot, "podcast-episodes.json");
 const PODCAST_FEED_URL = "https://api.riverside.fm/hosting/Qs2CJYe0.rss";
+// Operation Clean Slate: only the ten protected episodes may ever be published from the feed or the cache.
+const PROTECTED_PODCAST_GUIDS = new Set([
+  "31a12d90-98af-4705-bbae-b77989bc5728",
+  "dc166440-c781-4628-a776-a3e373c84674",
+  "b1c9714e-97fe-4bf8-96da-27358bc8dd57",
+  "a12619d5-7765-43c8-a070-2232319a2380",
+  "dd23bf4e-8df5-48a4-bfe4-f7e23fd242ae",
+  "65c06a17-70ac-4595-b1e6-d0dacdbb78e7",
+  "3093aad7-0856-4869-886f-00696d71afea",
+  "1e55a57b-8213-4418-887f-13f23a1faba6",
+  "def5e6e2-91e2-47c0-814c-642fb9284542",
+  "542d77af-3a78-4fa2-a766-7a16cc841f66",
+]);
+const onlyProtectedEpisodes = (episodes) => episodes.filter((episode) => PROTECTED_PODCAST_GUIDS.has(episode.guid));
 const PODCAST_DESCRIPTION =
-  "KimYaps is where Kiminou Knox talks through faith, Black boyhood, masculinity, relationships, culture, grief, discipline, purpose, love, and the parts of life people usually struggle to say plainly.";
+  "KimYaps is where I explore literature, psychology, philosophy and faith.";
 const PODCAST_LISTEN_LINKS = [
   "https://www.youtube.com/@KiminouKnoxOfficial",
 ];
@@ -378,12 +392,12 @@ async function fetchPodcastEpisodes() {
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw new Error(`Podcast RSS returned ${response.status}`);
-    const episodes = parsePodcastFeed(await response.text());
+    const episodes = onlyProtectedEpisodes(parsePodcastFeed(await response.text()));
     if (episodes.length === 0) throw new Error("Podcast RSS returned no episodes");
     return episodes;
   } catch (error) {
     console.warn(`[seo] Podcast RSS unavailable, using cache: ${error.message}`);
-    return readPodcastCache();
+    return onlyProtectedEpisodes(readPodcastCache());
   }
 }
 
@@ -410,7 +424,6 @@ const routes = [
   { loc: "/media", changefreq: "monthly", priority: "0.65" },
   { loc: "/sports", changefreq: "monthly", priority: "0.8" },
   { loc: "/sports/recruiting", changefreq: "monthly", priority: "0.75" },
-  { loc: "/portfolio", changefreq: "monthly", priority: "0.75" },
   { loc: "/blog", changefreq: "weekly", priority: "0.9" },
   { loc: "/reading-list", changefreq: "monthly", priority: "0.75" },
   { loc: "/start-here", changefreq: "monthly", priority: "0.9" },
@@ -447,7 +460,7 @@ const baseRouteMeta = [
     loc: "/",
     title: "Kiminou Knox | Author, Poet, and Host of KimYaps",
     description:
-      "Official home of Kiminou Knox, a Bay Area raised author and poet of ten published books, host of the KimYaps podcast, and director at Artists and Athletes for Change.",
+      "Kiminou Knox is a Bay Area author, poet and athlete with ten published books.",
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["Kiminou Knox", "author", "poet", "KimYaps", "Bay Area", "poetry"],
     sections: [
@@ -570,7 +583,7 @@ const baseRouteMeta = [
   {
     loc: "/podcast",
     title: "KimYaps Podcast by Kiminou Knox | All Episodes",
-    description: `${PODCAST_DESCRIPTION} Listen to every episode on Apple Podcasts, Spotify, Amazon Music, and YouTube.`,
+    description: PODCAST_DESCRIPTION,
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["KimYaps", "KimYaps podcast", "Kiminou Knox podcast", "faith podcast", "Black boyhood podcast"],
     sections: [
@@ -706,21 +719,6 @@ const baseRouteMeta = [
       {
         heading: "Athlete Recruiting Packet",
         text: "Measurables, verified profiles, athletic highlights, and coach contact information for Kiminou Knox.",
-      },
-    ],
-    schemaType: "ProfilePage",
-  },
-  {
-    loc: "/portfolio",
-    title: "Kiminou Knox | Portfolio - Author, Athlete, Builder & Entrepreneur",
-    description:
-      "Portfolio for Kiminou Knox across published books, athletics, speaking, youth leadership, editorial work, and creative projects.",
-    image: KIMINOU_PHOTOS.outdoorDocuments.loc,
-    keywords: ["Kiminou Knox portfolio", "author athlete entrepreneur", "creative portfolio"],
-    sections: [
-      {
-        heading: "Portfolio",
-        text: "A portfolio spanning books, athletics, speaking, youth leadership, editorial work, and creative direction.",
       },
     ],
     schemaType: "ProfilePage",
