@@ -31,7 +31,7 @@ type Episode = {
 
 const PAGE_TITLE = "KimYaps Podcast by Kiminou Knox | All Episodes";
 const PAGE_DESCRIPTION =
-  "KimYaps is where Kiminou Knox talks through faith, Black boyhood, masculinity, relationships, culture, grief, discipline, purpose, love, and the parts of life people usually struggle to say plainly.";
+  "KimYaps is where I explore literature, psychology, philosophy and faith.";
 
 const LISTEN_LINKS = [
   { label: "Apple Podcasts", href: SITE_PODCAST_APPLE },

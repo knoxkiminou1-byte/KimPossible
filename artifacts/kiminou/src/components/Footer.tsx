@@ -58,7 +58,7 @@ export default function Footer() {
             <p className="text-sm text-white/57 leading-relaxed max-w-xs">
               Kiminou Knox — Author and athlete.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-white/70"><a href="https://www.aafcbuilders.org/" className="underline underline-offset-4 hover:text-amber-300">Artists and Athletes for Change (AAFC)</a> · <a href="https://www.aafcbuilders.org/portfolio" className="underline underline-offset-4 hover:text-amber-300">Website design portfolio</a></p>
+            <p className="mt-4 text-sm leading-relaxed text-white/70"><a href="https://www.aafcbuilders.org/" className="underline underline-offset-4 hover:text-amber-300">Artists and Athletes for Change (AAFC)</a></p>
           </motion.div>
 
           <motion.div

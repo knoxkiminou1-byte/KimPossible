@@ -27,7 +27,6 @@ const About = lazy(() => import("@/pages/About"));
 const Works = lazy(() => import("@/pages/Works"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Now = lazy(() => import("@/pages/Now"));
-const Portfolio = lazy(() => import("@/pages/Portfolio"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 const Speaking = lazy(() => import("@/pages/Speaking"));
 const Blog = lazy(() => import("@/pages/Blog"));
@@ -182,7 +181,9 @@ function Router() {
         <Route path="/basketball">
           <Redirect to="/sports" />
         </Route>
-        <Route path="/portfolio" component={Portfolio} />
+        <Route path="/portfolio">
+          <Redirect to="/" />
+        </Route>
         <Route path="/books" component={Books} />
         <Route path="/books/universe" component={BookUniverse} />
         <Route path="/books/:id" component={BookDetail} />

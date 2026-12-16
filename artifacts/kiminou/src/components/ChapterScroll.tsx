@@ -34,7 +34,6 @@ const CHAPTERS = [
     headline: "Builder by Design",
     subline: "AAFC Builders · Digital Infrastructure",
     body: "Architecture before aesthetics. From web systems to creative enterprise — the same mindset that fills a page fills a business plan. Building things that outlast the moment they were made in.",
-    cta: { label: "View Portfolio", href: "/portfolio" },
     accent: "from-emerald-400 to-teal-300",
     stat: "∞",
     statLabel: "Building",
@@ -97,14 +96,16 @@ function ChapterPanel({ chapter, active }: { chapter: typeof CHAPTERS[0]; active
           <div className={`w-10 h-px bg-gradient-to-r ${chapter.accent} mb-6 opacity-60`} />
           <p className="text-white/62 leading-relaxed text-base mb-8 max-w-lg">{chapter.body}</p>
 
-          <Link href={chapter.cta.href}>
-            <motion.span
-              className={`inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.35em] text-transparent bg-clip-text bg-gradient-to-r ${chapter.accent} cursor-pointer`}
-              whileHover={{ x: 6 }}
-            >
-              {chapter.cta.label} →
-            </motion.span>
-          </Link>
+          {"cta" in chapter && chapter.cta && (
+            <Link href={chapter.cta.href}>
+              <motion.span
+                className={`inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.35em] text-transparent bg-clip-text bg-gradient-to-r ${chapter.accent} cursor-pointer`}
+                whileHover={{ x: 6 }}
+              >
+                {chapter.cta.label} →
+              </motion.span>
+            </Link>
+          )}
         </motion.div>
       </div>
     </div>

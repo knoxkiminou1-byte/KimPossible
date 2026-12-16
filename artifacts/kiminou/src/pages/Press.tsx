@@ -60,7 +60,6 @@ const verificationGroups = [
     label: "Program / Builder Work",
     items: [
       { name: "View AAFC Builders", desc: "kiminouknox.com. Web design and digital infrastructure lane.", url: "https://www.kiminouknox.com" },
-      { name: "View Kiminou Knox Portfolio", desc: "kiminouknox.com. Portfolio and build work overview.", url: "/portfolio" },
     ],
   },
   {

@@ -21,7 +21,7 @@ export function worldForRoute(path: string): { kind: WorldKind; color: string } 
     return { kind: "tomes", color: "#c8912a" };
   if (p.startsWith("/speaking") || p.startsWith("/podcast") || p.startsWith("/voice"))
     return { kind: "sound", color: "#8a5cc8" };
-  if (p.startsWith("/press") || p.startsWith("/media") || p.startsWith("/portfolio") || p.startsWith("/legacy"))
+  if (p.startsWith("/press") || p.startsWith("/media") || p.startsWith("/legacy"))
     return { kind: "gallery", color: "#2f9c8f" };
   if (p.startsWith("/blog") || p.startsWith("/now") || p.startsWith("/contact"))
     return { kind: "flow", color: p.startsWith("/contact") ? "#c04a5a" : "#b0602f" };
