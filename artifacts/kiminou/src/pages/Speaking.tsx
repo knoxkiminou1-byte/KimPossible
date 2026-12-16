@@ -36,18 +36,6 @@ const LOCAL_PODCAST_EPISODES = [
 const POPULAR_SPOTIFY_EPISODES = [
   {
     rank: "01",
-    title: "Proverbs 21 Bible Study",
-    duration: "31 min",
-    episodeId: "6xZ8JRKeIFuQtp1HWTf7Zs",
-  },
-  {
-    rank: "02",
-    title: "Why Do You Want to Be Mad at Me?",
-    duration: "21 min",
-    episodeId: "2Y7yeqvUSR16KUV9FQv2IL",
-  },
-  {
-    rank: "03",
     title: "When Pain Becomes Your Personality",
     duration: "21 min",
     episodeId: "0b7VIQBAtZpBZrVR8ZtQD8",
@@ -244,7 +232,7 @@ function RadioStation() {
             {/* About copy */}
             <div className="mt-8 space-y-3">
               {[
-                { val: "26+", label: "Episodes" },
+                { val: "10", label: "Episodes" },
                 { val: "2024–", label: "Active Since" },
                 { val: "2", label: "Platforms" },
               ].map(s => (
