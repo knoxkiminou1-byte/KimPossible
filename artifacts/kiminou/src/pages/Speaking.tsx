@@ -20,16 +20,16 @@ const SPOTIFY_SHOW_EMBED_URL = "https://open.spotify.com/embed/show/4TB8QKI52yaG
 
 const LOCAL_PODCAST_EPISODES = [
   {
-    title: "Kiminou 09: Kiminou's Studio",
-    label: "Auto-play episode",
+    title: "When Pain Becomes Your Personality",
+    label: "KimYaps episode",
     duration: "35 min",
-    src: "/audio/kimyaps-kiminou-09-studio.m4a",
+    src: "https://api.riverside.com/hosting-analytics/media/981da2339c4ad8e625515af307b714ae0e540e673f44ad056e6ffa8cff57f767/eyJlcGlzb2RlSWQiOiJkZDIzYmY0ZS04ZGY1LTQ4YTQtYmZlNC1mN2UyM2ZkMjQyYWUiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjliMGU1YWFmMDk3NTAzOGE5NjczODM0L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTMtMTFfXzQtNDYtNTAubXAzIn0=.mp3",
   },
   {
-    title: "Magic Episode 01",
-    label: "Riverside studio cut",
+    title: "God Knows Your Heart. Are You Sure That's Good News?",
+    label: "KimYaps episode",
     duration: "32 min",
-    src: "/audio/kimyaps-magic-episode-01.m4a",
+    src: "https://api.riverside.com/hosting-analytics/media/ed232aa0412d6103ff6b16deb4a8f6a3ec70c905d043ab9c1b545ac67c2bd546/eyJlcGlzb2RlSWQiOiIzMWExMmQ5MC05OGFmLTQ3MDUtYmJhZS1iNzc5ODliYzU3MjgiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmE5OWU1ZDA2MDAxNzRkMDQ1MWY4MTk5L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTktM19fMjMtMjUtMzYubXAzIn0=.mp3",
   },
 ];
 
